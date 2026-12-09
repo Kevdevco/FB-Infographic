@@ -1437,6 +1437,47 @@
       padding: 10px 14px
     }
 
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    /* QR to the video explainer, under the central strategic tension */
+    .qr-card {
+      display: flex;
+      gap: var(--sp-3);
+      align-items: center;
+      padding: 7px 12px 7px 7px;
+      border: 1px solid var(--rule);
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none
+    }
+
+    .qr-card img {
+      width: 112px;
+      height: 112px;
+      flex: none;
+      image-rendering: pixelated
+    }
+
+    .qr-card .k {
+      margin-bottom: var(--sp-1)
+    }
+
+    .qr-card b {
+      display: block;
+      font: 700 var(--fs-m)/1.25 var(--sans)
+    }
+
+    .qr-card small {
+      display: block;
+      margin-top: 4px;
+      font: 400 var(--fs-xs)/1.3 var(--sans);
+      color: var(--ink-2)
+    }
+
     .tension .qm {
       font: 700 var(--fs-xl)/1 var(--sans);
       color: var(--accent);
@@ -1985,6 +2026,67 @@
       }
     }
 
+    /* AI PROCESS REPORT OVERLAY (report renders in an isolated iframe) */
+    #report-view {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      background: #d4d8e2
+    }
+
+    #report-view[hidden] {
+      display: none
+    }
+
+    .rv-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      font: 700 14px/1 var(--sans)
+    }
+
+    .rv-bar button {
+      font: inherit;
+      color: #fff;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 5px;
+      padding: 7px 11px;
+      cursor: pointer
+    }
+
+    .rv-bar button:hover,
+    .rv-bar button:focus-visible {
+      background: #fff;
+      color: var(--accent);
+      outline: none
+    }
+
+    .rv-bar .rv-t {
+      font-size: 13px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: .9
+    }
+
+    #report-frame {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #d4d8e2
+    }
+
+    body.report-open .controls,
+    body.report-open .progress,
+    body.report-open .notes {
+      display: none
+    }
+
     /* ==========================================================================
    6. PRINT (exact A1 portrait: 594mm × 841mm; explicit mm so Chrome honours it)
    A3 fallback: change size to "297mm 420mm" and zoom to 0.56 — or keep A1
@@ -2022,7 +2124,8 @@
       .controls,
       .progress,
       .notes,
-      #tip {
+      #tip,
+      #report-view {
         display: none !important
       }
 
@@ -2128,14 +2231,14 @@
         </div>
         <ol class="reflist" id="reflist"></ol>
       </footer>
-      <!-- AI conversation PDF: put ai-conversation.pdf next to index.html in the repo (or swap href for its raw GitHub URL) -->
-      <a class="ai-pdf" href="ai-conversation.pdf" download="ai-conversation.pdf"
-        title="Download the AI conversation (PDF)">
-        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"
+      <!-- AI process report: opens the report embedded at the end of this file (PROCESS-REPORT block) -->
+      <a class="ai-pdf" href="#process-report"
+        title="View the AI process report: how this poster was built">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" />
+          <path d="M4 1.5h5.5l3 3v10H4z M9.5 1.5v3h3 M6 8h4.5 M6 10.5h4.5" />
         </svg>
-        Download AI conversation <small>PDF</small>
+        View AI process report
       </a>
     </div>
   </div>
@@ -2152,6 +2255,1121 @@
   <div class="progress" id="progress" aria-live="polite"></div>
   <aside class="notes" id="notes" aria-label="Speaker notes" aria-hidden="true"></aside>
   <div id="tip" role="tooltip" hidden></div>
+
+  <!-- PROCESS-REPORT:START  (copy of index3.html; regenerate from that file, do not edit here) -->
+  <template id="process-report">
+<style>
+    /* ==========================================================================
+       1. TOKENS — identical to index.html (the poster) so the report reads as
+          its companion: same palette, one typeface, 3 weights, 5-step ramp.
+       ========================================================================== */
+    :root {
+      --bg: #f7f7f7;
+      --white: #ffffff;
+      --pale: #dfe3ee;
+      --mid-blue: #8b9dc3;
+      --mid-bar: #5a72a2;
+      --accent: #3b5998;
+      --ink: #1b2434;
+      --ink-2: #4a5568;
+      --rule: #c5cde0;
+      --rule-2: #dbe0ec;
+      --opt: #256f5b;
+      --opt-tint: #e4f1ec;
+      --mid: #8c5800;
+      --mid-mark: #c48a1d;
+      --mid-tint: #f6eedc;
+      --pes: #a23a2c;
+      --pes-tint: #f6e4e1;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --fs-xs: 13px;
+      --fs-s: 15.5px;
+      --fs-m: 19px;
+      --fs-l: 34px;
+      --fs-xl: 72px;
+      --lh: 1.25;
+      --lh-tight: 1.14;
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 10px;
+      --sp-4: 18px;
+      --gutter: 32px;
+    }
+
+    /* ==========================================================================
+       2. PAGE (scrolling report on a "paper" sheet)
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box }
+
+    html, body { margin: 0 }
+
+    body {
+      background: #d4d8e2;
+      font-family: var(--sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+      padding: 40px 20px 96px
+    }
+
+    .paper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 56px 34px;
+      background: var(--bg);
+      box-shadow: 0 10px 36px rgba(27, 36, 52, .24);
+      font-size: var(--fs-s);
+      line-height: var(--lh);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      gap: 34px
+    }
+
+    p { margin: 0 }
+    ul, ol { margin: 0; padding: 0; list-style: none }
+    h1, h2, h3, h4 { margin: 0; font-weight: 700 }
+    figure { margin: 0 }
+    table { border-collapse: collapse; width: 100% }
+    code {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: .92em;
+      color: var(--accent);
+      background: var(--white);
+      border: 1px solid var(--rule-2);
+      padding: 0 4px;
+      border-radius: 2px;
+      white-space: nowrap
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0
+    }
+
+    /* ==========================================================================
+       3. EDITORIAL COMPONENTS (copied from the poster)
+          Italic means one thing only: projection text about 2031.
+       ========================================================================== */
+    .sec {
+      border-top: 1px solid var(--rule);
+      padding-top: var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4)
+    }
+
+    .sh {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+      font: 700 var(--fs-l)/1.05 var(--sans);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--ink)
+    }
+
+    .sh .num { font: 300 var(--fs-l)/1 var(--sans); color: var(--accent); letter-spacing: 0 }
+
+    .sh .sub {
+      font: 400 var(--fs-m)/1.2 var(--sans);
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--ink-2)
+    }
+
+    .c { font-size: var(--fs-xs); color: var(--ink-2); font-style: normal }
+
+    .k {
+      display: block;
+      font: 700 var(--fs-xs)/1.2 var(--sans);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--sp-1)
+    }
+
+    .tag {
+      display: inline-block; min-width: 20px; height: 19px; padding: 0 4px;
+      border: 1px solid var(--accent); border-radius: 8px; background: var(--white);
+      font: 700 var(--fs-xs)/17px var(--sans); text-align: center; color: var(--accent);
+      vertical-align: 1px
+    }
+
+    .ptag {
+      display: inline-block; font: 700 var(--fs-xs)/1 var(--sans); letter-spacing: .06em;
+      padding: 3px 5px; border: 1px dashed var(--accent); border-radius: 2px;
+      color: var(--accent); font-style: normal; background: var(--white); vertical-align: 1px
+    }
+
+    .itag {
+      display: inline-block; font: 700 var(--fs-xs)/1 var(--sans); letter-spacing: .05em;
+      padding: 3px 5px; border: 1px solid var(--mid-bar); border-radius: 2px;
+      color: var(--accent); font-style: normal; background: var(--pale); vertical-align: 1px
+    }
+
+    .btag {
+      display: inline-block; font: 700 var(--fs-xs)/1 var(--sans); letter-spacing: .06em;
+      padding: 3px 5px; border-radius: 2px; vertical-align: 1px;
+      color: var(--ink-2); border: 1px solid var(--rule); background: var(--white)
+    }
+
+    .atag {
+      display: inline-block; font: 700 var(--fs-xs)/1 var(--sans); letter-spacing: .06em;
+      padding: 3px 5px; border-radius: 2px; vertical-align: 1px;
+      color: #fff; background: var(--accent); border: 1px solid var(--accent)
+    }
+
+    .proj { border: 1.5px dashed var(--mid-bar) !important }
+
+    .insight {
+      font: 400 var(--fs-m)/var(--lh) var(--sans);
+      color: var(--ink);
+      border-left: 3px solid var(--mid-blue);
+      padding-left: var(--sp-2)
+    }
+
+    .fact {
+      font-size: var(--fs-s);
+      border-left: 3px solid var(--mid-blue);
+      padding-left: var(--sp-2);
+      line-height: var(--lh)
+    }
+
+    .body p + p { margin-top: var(--sp-3) }
+    .body p { max-width: 96ch }
+
+    .caveat {
+      display: flex; gap: var(--sp-2); align-items: baseline;
+      border-left: 3px solid var(--accent); background: var(--pale);
+      padding: 7px 12px; font-size: var(--fs-xs); line-height: var(--lh-tight)
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: var(--gutter);
+      row-gap: var(--sp-4);
+      align-items: start
+    }
+
+    .grid-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      column-gap: var(--gutter);
+      row-gap: var(--sp-4);
+      align-items: start
+    }
+
+    .stack { display: flex; flex-direction: column; gap: var(--sp-3) }
+
+    /* HEADER */
+    .hdr-meta {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2);
+      font: 700 var(--fs-xs)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase;
+      color: var(--ink-2); border-bottom: 1px solid var(--rule);
+      padding-bottom: var(--sp-2); margin-bottom: var(--sp-4)
+    }
+
+    .hdr-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      column-gap: var(--gutter);
+      align-items: start
+    }
+
+    h1 {
+      font: 300 calc(var(--fs-xl) * .84)/.98 var(--sans);
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+      color: var(--ink)
+    }
+
+    h1 em { font-weight: 700; font-style: normal; color: var(--accent) }
+
+    .sub-row {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: var(--sp-3) var(--sp-4); margin-top: var(--sp-4)
+    }
+
+    .subtitle { font: 400 var(--fs-m)/1.3 var(--sans); color: var(--ink-2) }
+
+    .fpath {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+      padding: 6px 14px; background: var(--white); border: 1px solid var(--rule)
+    }
+
+    .fp-step { display: flex; align-items: baseline; gap: var(--sp-2) }
+    .fp-step b { font: 700 var(--fs-s)/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent) }
+    .fp-step span { font: 300 var(--fs-s)/1 var(--sans); color: var(--ink-2) }
+    .fp-arrow { font: 300 var(--fs-m)/1 var(--sans); color: var(--mid-blue) }
+
+    .verdict-badge { background: var(--white); padding: 12px 14px; border-radius: 2px; border-top: 3px solid var(--mid-mark) }
+    .vb-top { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2) }
+    .vb-name { font: 700 var(--fs-m)/1.2 var(--sans); color: var(--mid); margin: var(--sp-2) 0 }
+    .vb-row { font-size: var(--fs-xs); line-height: var(--lh-tight); color: var(--ink) }
+    .vb-row + .vb-row { margin-top: var(--sp-1) }
+    .vb-ans {
+      margin-top: var(--sp-2); padding-top: var(--sp-2); border-top: 1px solid var(--rule-2);
+      font-size: var(--fs-s); line-height: var(--lh-tight); color: var(--ink)
+    }
+
+    .thesis {
+      margin-top: var(--sp-4);
+      display: flex; gap: var(--sp-3); align-items: baseline;
+      border-left: 4px solid var(--accent); background: var(--pale);
+      padding: 9px 14px; font-size: var(--fs-m); line-height: var(--lh)
+    }
+
+    .thesis .k { flex: none; margin: 0 }
+
+    .context {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: var(--sp-3); margin-top: var(--sp-3); font-size: var(--fs-xs); color: var(--ink-2)
+    }
+
+    .legend { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; font-size: var(--fs-xs); color: var(--ink) }
+    .legend .sw { display: inline-block; width: 14px; height: 9px; vertical-align: -1px; margin-right: 3px; background: var(--white) }
+    .legend .sw.ev { border: 1px solid var(--accent) }
+    .legend .sw.pj { border: 1.5px dashed var(--mid-bar) }
+
+    /* KPI TILES (before → after) */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--white);
+      border: 1px solid var(--rule)
+    }
+
+    .kpi {
+      padding: 12px 16px 10px; border-right: 1px solid var(--rule-2);
+      border-bottom: 1px solid var(--rule-2);
+      display: flex; flex-direction: column; position: relative
+    }
+
+    .kpi:nth-child(3n) { border-right: 0 }
+    .kpi:nth-last-child(-n+3) { border-bottom: 0 }
+
+    .kpi::before {
+      content: ""; position: absolute; left: 16px; top: 0;
+      width: 24px; height: 3px; background: var(--accent)
+    }
+
+    .kpi .was { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-1) }
+    .kpi .was s { text-decoration-color: var(--mid-blue) }
+
+    .kpi .v {
+      font: 300 calc(var(--fs-xl) * .6)/1 var(--sans);
+      letter-spacing: -.045em; white-space: nowrap; color: var(--accent); margin-top: var(--sp-2)
+    }
+
+    .kpi .v small { font-size: var(--fs-m); font-weight: 400; letter-spacing: 0; color: var(--ink) }
+    .kpi .l { margin-top: var(--sp-2); line-height: var(--lh-tight); color: var(--ink) }
+    .kpi .d { font-weight: 700; color: var(--accent); margin-top: var(--sp-1); line-height: var(--lh-tight); font-size: var(--fs-xs) }
+
+    /* MINI KPIs (rubric) */
+    .mini-kpis {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      background: var(--white); border: 1px solid var(--rule-2)
+    }
+
+    .mk { padding: 10px 10px 8px; border-right: 1px solid var(--rule-2) }
+    .mk:last-child { border-right: 0 }
+    .mk .v { font: 300 var(--fs-l)/1 var(--sans); letter-spacing: -.035em; color: var(--accent); white-space: nowrap }
+    .mk .v small { font-size: var(--fs-xs); color: var(--ink-2); letter-spacing: 0 }
+    .mk .l { font-size: var(--fs-xs); line-height: var(--lh-tight); margin-top: var(--sp-1) }
+
+    /* PROCESS PIPELINE (chain style) */
+    .pipe {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: 26px;
+      counter-reset: step
+    }
+
+    .node {
+      position: relative;
+      background: var(--white);
+      border: 1.3px solid var(--accent);
+      padding: 10px 12px 10px;
+      display: flex; flex-direction: column; gap: var(--sp-1);
+      line-height: var(--lh-tight)
+    }
+
+    .node:not(:last-child)::after {
+      content: ""; position: absolute; right: -21px; top: 50%;
+      width: 16px; border-top: 2px solid var(--accent)
+    }
+
+    .node:not(:last-child)::before {
+      content: ""; position: absolute; right: -23px; top: calc(50% - 4px);
+      border-left: 7px solid var(--accent); border-top: 5px solid transparent; border-bottom: 5px solid transparent
+    }
+
+    .node .n { font: 300 var(--fs-l)/1 var(--sans); color: var(--accent) }
+    .node h3 { font: 700 var(--fs-s)/1.15 var(--sans); color: var(--ink) }
+    .node .f { font-size: var(--fs-xs); color: var(--ink-2); overflow-wrap: anywhere }
+    .node .what { font-size: var(--fs-xs); color: var(--ink); margin-top: auto; padding-top: var(--sp-1); border-top: 1px dotted var(--rule) }
+    .node.before { border-color: var(--mid-bar); border-style: dashed }
+    .node.after { background: var(--pale) }
+
+    /* THREE COLUMNS WITH HAIRLINES (poster "lenses") */
+    .lenses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter) }
+    .lens { display: flex; flex-direction: column; gap: var(--sp-3); position: relative }
+    .lens:not(:first-child)::before {
+      content: ""; position: absolute; left: -16px; top: 0; bottom: 0; border-left: 1px solid var(--rule)
+    }
+
+    .lens-h {
+      display: flex; align-items: center; gap: var(--sp-2);
+      font: 700 var(--fs-m)/1.1 var(--sans); letter-spacing: .035em; text-transform: uppercase;
+      color: var(--accent); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--rule-2)
+    }
+
+    .dots li { position: relative; padding-left: 12px; margin-bottom: var(--sp-2); line-height: var(--lh-tight) }
+    .dots li:last-child { margin-bottom: 0 }
+    .dots li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; background: var(--mid-blue) }
+
+    .sample { background: var(--white); border: 1px solid var(--rule-2); padding: 10px 12px; display: flex; flex-direction: column; gap: var(--sp-2) }
+    .sample .ev { border-left: 3px solid var(--accent); padding: 1px 0 1px var(--sp-2); line-height: var(--lh-tight) }
+    .sample .pj { padding: 6px 8px; font-style: italic; line-height: var(--lh-tight); background: var(--white) }
+    .sample .pj .ptag { margin-right: var(--sp-1) }
+    .sample .mkv { font: 300 var(--fs-l)/1 var(--sans); letter-spacing: -.035em; color: var(--accent) }
+
+    /* TABLES (poster stakeholder style) */
+    .stake { background: var(--white); border: 1px solid var(--rule-2) }
+
+    .stake th, .stake td {
+      text-align: left; vertical-align: top; padding: 7px 10px;
+      border-bottom: 1px solid var(--rule-2); font-size: var(--fs-s); line-height: var(--lh-tight)
+    }
+
+    .stake.sm th, .stake.sm td { font-size: var(--fs-xs) }
+
+    .stake thead th {
+      font: 700 var(--fs-xs)/1.15 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+      color: var(--accent); background: var(--pale); border-bottom: 1.5px solid var(--accent); padding: 8px 10px
+    }
+
+    .stake tbody tr:last-child th, .stake tbody tr:last-child td { border-bottom: 0 }
+    .stake tbody th { font: 700 var(--fs-s)/var(--lh-tight) var(--sans); color: var(--ink) }
+    .stake.sm tbody th { font-size: var(--fs-xs) }
+    .stake tbody th .num { font-weight: 300; color: var(--accent); margin-right: 4px }
+    .stake .old { color: var(--ink-2) }
+    .stake .add { color: var(--opt) }
+    .stake .cut { color: var(--pes) }
+    .stake td .k { margin-bottom: 2px }
+
+    .net {
+      display: inline-flex; align-items: center; gap: var(--sp-1); font-weight: 700;
+      font-size: var(--fs-xs); border: 1px solid; border-radius: 10px; padding: 2px 8px; white-space: nowrap
+    }
+
+    .net.up { color: var(--opt); background: var(--opt-tint) }
+    .net.flat { color: var(--mid); background: var(--mid-tint) }
+    .net.down { color: var(--pes); background: var(--pes-tint) }
+    .net.split { color: var(--accent); background: var(--pale) }
+
+    /* BEFORE / AFTER pair */
+    .ba { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); align-items: stretch }
+    .ba .arrow { display: flex; align-items: center; justify-content: center; font: 300 var(--fs-l)/1 var(--sans); color: var(--mid-blue) }
+    .ba .b, .ba .a { padding: 10px 14px; display: flex; flex-direction: column; gap: var(--sp-2) }
+    .ba .b { background: var(--white); border: 1px dashed var(--rule); color: var(--ink-2) }
+    .ba .a { background: var(--pale); border-left: 4px solid var(--accent) }
+    .ba .a p { font-size: var(--fs-m); line-height: var(--lh) }
+
+    /* EQUATION (how the answer was derived) */
+    .eq { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(0, 1.15fr); align-items: stretch }
+    .eq .op { display: flex; align-items: center; justify-content: center; font: 300 var(--fs-l)/1 var(--sans); color: var(--accent) }
+    .eq .t { background: var(--white); border: 1px solid var(--rule-2); padding: 10px 12px; line-height: var(--lh-tight) }
+    .eq .t.res { background: var(--mid-tint); border: 0; border-left: 5px solid var(--mid-mark) }
+    .eq .t.res b { color: var(--mid) }
+
+    /* TYPE SPECIMEN + SWATCHES */
+    .spec { background: var(--white); border: 1px solid var(--rule-2); padding: 10px 14px }
+    .spec li { display: grid; grid-template-columns: 74px 1fr; align-items: baseline; gap: var(--sp-2); padding: 4px 0; border-bottom: 1px dotted var(--rule-2); overflow: hidden }
+    .spec li:last-child { border-bottom: 0 }
+    .spec .sz { font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap }
+    .spec .smp { white-space: nowrap; overflow: hidden; text-overflow: clip; color: var(--ink) }
+
+    .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2) }
+    .swatch { background: var(--white); border: 1px solid var(--rule-2); font-size: var(--fs-xs); line-height: var(--lh-tight) }
+    .swatch i { display: block; height: 34px; border-bottom: 1px solid var(--rule-2) }
+    .swatch div { padding: 6px 8px }
+    .swatch b { display: block }
+    .swatch span { color: var(--ink-2) }
+
+    /* NUMBERED ITEMS (poster ⑦ style) */
+    .impls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--sp-4) }
+    .impl { display: grid; grid-template-columns: 48px 1fr; column-gap: var(--sp-3); align-content: start }
+    .impl .n { font: 300 var(--fs-xl)/.8 var(--sans); color: var(--mid-blue); grid-row: span 3; text-align: right; letter-spacing: -.05em }
+    .impl h3 { font: 700 var(--fs-s)/1.2 var(--sans); letter-spacing: .025em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--sp-2) }
+    .impl p { font-size: var(--fs-s); line-height: var(--lh) }
+
+    .moves { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--white); border: 1px solid var(--rule-2) }
+    .moves li { padding: 10px 12px; border-right: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2); line-height: var(--lh-tight); font-size: var(--fs-xs) }
+    .moves li:nth-child(5n) { border-right: 0 }
+    .moves li:nth-last-child(-n+5) { border-bottom: 0 }
+    .moves b { display: block; font: 700 var(--fs-s)/1.15 var(--sans); color: var(--ink); margin-bottom: var(--sp-1) }
+    .moves .mn { font: 300 var(--fs-m)/1 var(--sans); color: var(--accent); margin-right: 4px }
+
+    /* CHECKLIST (poster ⑧ style) */
+    .gaps li {
+      display: grid; grid-template-columns: 18px 1fr; gap: var(--sp-1);
+      padding: 7px 0; border-bottom: 1px dotted var(--rule); line-height: var(--lh-tight)
+    }
+
+    .gaps li:last-child { border-bottom: 0 }
+    .gaps .q { color: var(--accent); font-weight: 700 }
+    .gaps .q.ok { color: var(--opt) }
+    .gaps .q.x { color: var(--pes) }
+    .gaps .src { display: block; font-size: var(--fs-xs); color: var(--ink-2); line-height: var(--lh-tight); margin-top: 2px }
+
+    /* CLOSING (poster central-tension box) */
+    .tension {
+      display: flex; gap: var(--sp-4); align-items: flex-start;
+      border-left: 4px solid var(--accent); background: var(--pale); padding: 14px 18px
+    }
+
+    .tension .qm { font: 700 var(--fs-xl)/1 var(--sans); color: var(--accent); height: 40px; overflow: hidden; flex: none }
+    .tension p { font: 400 var(--fs-m)/1.35 var(--sans); color: var(--ink) }
+
+    /* FOOTER (poster references style) */
+    .refs { border-top: 1.5px solid var(--accent); padding-top: var(--sp-3) }
+    .refs-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-3) }
+    .refs-h h2 { font: 700 var(--fs-s)/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--accent) }
+    .refs-h .note { font-size: var(--fs-xs); color: var(--ink-2) }
+    .refs-h .ph { margin-left: auto; font: 700 var(--fs-xs)/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2) }
+    .reflist { column-count: 3; column-gap: var(--gutter); font-size: var(--fs-xs); line-height: var(--lh-tight) }
+    .reflist li { padding-left: 12px; text-indent: -12px; margin-bottom: 6px; break-inside: avoid; overflow-wrap: anywhere }
+    .reflist b { color: var(--accent) }
+    .prompt-box { margin-top: var(--sp-4); background: var(--white); border: 1px solid var(--rule-2); border-left: 4px solid var(--accent); padding: 12px 16px }
+    .prompt-box .pb-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-2) }
+    .prompt-box .pb-h .k { margin: 0 }
+    .prompt-box blockquote { margin: 0; font-size: var(--fs-s); line-height: var(--lh); color: var(--ink) }
+    .prompt-box blockquote p + p { margin-top: var(--sp-3) }
+    .prompt-box blockquote p { max-width: 110ch }
+
+    /* ==========================================================================
+       4. CHART (inline SVG; viewBox width = rendered width, text uses tokens)
+       ========================================================================== */
+    .chart { display: block; width: 100%; height: auto; overflow: visible }
+    .chart text { font-family: var(--sans); font-size: var(--fs-xs); fill: var(--ink) }
+    .chart .lbl { font-size: var(--fs-xs); fill: var(--ink) }
+    .chart .val { font-size: var(--fs-xs); font-weight: 700; fill: var(--ink) }
+    .chart .tick { fill: var(--ink-2) }
+    .chart .grid { stroke: var(--rule-2); stroke-width: 1 }
+    .chart .zero { stroke: var(--ink-2); stroke-width: 1 }
+    .chart .bA { fill: var(--accent) }
+    .chart .bB { fill: var(--mid-blue) }
+    .chart g[tabindex]:focus { outline: none }
+    .chart g[tabindex]:focus rect.hit, .chart g[tabindex]:hover rect.hit { fill: rgba(59, 89, 152, .07) }
+    .ct { font: 700 var(--fs-xs)/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink); margin-bottom: var(--sp-2) }
+    .cnote { font-size: var(--fs-xs); color: var(--ink-2); line-height: var(--lh-tight); margin-top: var(--sp-1) }
+    .ckey { display: flex; gap: var(--sp-3); font-size: var(--fs-xs); margin-bottom: var(--sp-2) }
+    .ckey i { display: inline-block; width: 12px; height: 9px; margin-right: 4px; vertical-align: -1px; border-radius: 1px }
+
+    /* Bottom-right PDF button (same pill as the poster's .ai-pdf) */
+    .report-pdf {
+      position: fixed; right: 24px; bottom: 18px; z-index: 40;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent); color: #fff; border: 0; cursor: pointer;
+      border-radius: 6px; padding: 9px 16px;
+      font: 700 var(--fs-s)/1 var(--sans); letter-spacing: .03em;
+      box-shadow: 0 2px 8px rgba(27, 36, 52, .18); transition: background .2s
+    }
+    .report-pdf:hover { background: var(--ink) }
+    .report-pdf:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+    .report-pdf svg { width: 18px; height: 18px; flex: none }
+    .report-pdf small { font: 400 var(--fs-xs)/1 var(--sans); opacity: .85; letter-spacing: 0 }
+
+    #tip {
+      position: fixed; z-index: 60; max-width: 300px; background: var(--ink); color: #fff;
+      font: 13px/1.4 var(--sans); padding: 8px 10px; border-radius: 5px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, .3); pointer-events: none
+    }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+    .paper > * { animation: fadeUp .45s both }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important }
+    }
+
+    /* ==========================================================================
+       5. RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      .pipe { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--sp-4) }
+      .node:nth-child(3n)::after, .node:nth-child(3n)::before { display: none }
+      .moves { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .moves li { border-right: 1px solid var(--rule-2) !important; border-bottom: 1px solid var(--rule-2) !important }
+      .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+      .mini-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+      .mk { border-bottom: 1px solid var(--rule-2) }
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 0 }
+      .paper { padding: 22px 20px }
+      .hdr-row, .grid2, .grid-side, .lenses, .impls { grid-template-columns: 1fr }
+      .hdr-row > * + * { margin-top: var(--sp-4) }
+      .lens:not(:first-child)::before { display: none }
+      .lens:not(:first-child) { border-top: 1px solid var(--rule); padding-top: var(--sp-4) }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .kpi { border-right: 1px solid var(--rule-2) !important; border-bottom: 1px solid var(--rule-2) !important }
+      .pipe { grid-template-columns: 1fr 1fr }
+      .node::after, .node::before { display: none }
+      .ba, .eq { grid-template-columns: 1fr }
+      .ba .arrow, .eq .op { transform: rotate(90deg); padding: 4px 0 }
+      .reflist { column-count: 1 }
+      .table-scroll { overflow-x: auto }
+      .table-scroll table { min-width: 760px }
+      h1 { font-size: var(--fs-l) }
+    }
+
+    /* ==========================================================================
+       6. PRINT (A4 portrait)
+       ========================================================================== */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm }
+      body { background: var(--bg); padding: 0 }
+      .paper { box-shadow: none; max-width: none; padding: 0; zoom: .62; gap: 26px }
+      .paper > * { animation: none !important }
+      #tip, .report-pdf { display: none !important }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important }
+      .sec > *, .node, .lens, .impl, .stake tr, .kpi, .tension, figure { break-inside: avoid }
+      .sh { break-after: avoid }
+    }
+  </style>
+<article class="paper" id="paper">
+
+    <!-- ===================== HEADER ===================== -->
+    <header>
+      <div class="hdr-meta"><span>Process report</span><span>Kevin Shaji Kulathunkal · B00132429 · Market Dynamics · Lecturer: Bairbre</span></div>
+      <div class="hdr-row">
+        <div>
+          <h1>How I <em>Built</em> the<br>Facebook 2031 Poster</h1>
+          <div class="sub-row">
+            <p class="subtitle">Research draft → draft poster → revision brief → final A1 poster</p>
+            <ol class="fpath" aria-label="Report path">
+              <li class="fp-step"><b>Start</b><span>①</span></li>
+              <li class="fp-arrow" aria-hidden="true">→</li>
+              <li class="fp-step"><b>Shape</b><span>② ③ ④</span></li>
+              <li class="fp-arrow" aria-hidden="true">→</li>
+              <li class="fp-step"><b>Edit</b><span>⑤ ⑥</span></li>
+              <li class="fp-arrow" aria-hidden="true">→</li>
+              <li class="fp-step"><b>Brief &amp; present</b><span>⑦ ⑧</span></li>
+            </ol>
+          </div>
+        </div>
+        <aside class="verdict-badge" aria-label="Outcome">
+          <div class="vb-top"><span class="k" style="margin:0">Outcome</span><span class="atag">FINAL · index.html</span></div>
+          <p class="vb-name">An A1 poster that stages one verdict: “Profitable but ageing”</p>
+          <p class="vb-row">8 numbered sections · futures framework</p>
+          <p class="vb-row">17 sources (7 Tier 1) · 1 new fact · no figure changed</p>
+          <p class="vb-ans"><span class="itag">INTERPRETATION</span> <b>Can Facebook reinvent itself? Partly: it is reinventing its feed (AI video), not its audience.</b></p>
+        </aside>
+      </div>
+      <p class="thesis"><span class="k">In one line</span><span>I treated my research as the evidence and the poster as the argument: I kept the research's discipline and changed its shape.</span></p>
+      <div class="context">
+        <span>Built from: my research draft, the original build brief, the draft poster, the revision brief, the final poster and my design notes.</span>
+        <span class="legend" aria-label="Legend">
+          <span><span class="sw ev"></span>Evidence (solid)</span>
+          <span><span class="sw pj"></span>Projection (dashed)</span>
+          <span><span class="itag">INTERPRETATION</span> my reading</span>
+          <span><span class="btag">BEFORE</span> draft</span>
+          <span><span class="atag">AFTER</span> final</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- ===================== AT A GLANCE ===================== -->
+    <section aria-labelledby="glance-h">
+      <h2 class="sr-only" id="glance-h">At a glance: draft poster versus final poster</h2>
+      <div class="kpis">
+        <div class="kpi"><span class="k">Canvas</span><div class="v">2000 × 2828<small> px</small></div>
+          <p class="was"><span class="btag">BEFORE</span> 1414 × 2000 px</p>
+          <p class="l">True A-series ratio, so it prints as an exact A1 page</p></div>
+        <div class="kpi"><span class="k">Typefaces</span><div class="v">1</div>
+          <p class="was"><span class="btag">BEFORE</span> 2: Helvetica Neue + Georgia serif</p>
+          <p class="l">Hierarchy from size and weight; weights 300 / 400 / 700 only</p></div>
+        <div class="kpi"><span class="k">Type ramp</span><div class="v">13–72<small> px</small></div>
+          <p class="was"><span class="btag">BEFORE</span> 10–56 px</p>
+          <p class="l">Five steps: 13 · 15.5 · 19 · 34 · 72</p></div>
+        <div class="kpi"><span class="k">Section spacing</span><div class="v">18<small> px</small></div>
+          <p class="was"><span class="btag">BEFORE</span> 6 px, plus hard-coded half-pixel gaps</p>
+          <p class="l">One spacing scale: 4 · 8 · 10 · 18 px</p></div>
+        <div class="kpi"><span class="k">Charts in ② What we anticipate</span><div class="v">5 → 2</div>
+          <p class="was"><span class="btag">BEFORE</span> funnel, columns, paired bars, waffle, diverging bars</p>
+          <p class="l">Merged, folded into footnotes or replaced by one cited line</p></div>
+        <div class="kpi"><span class="k">Sources</span><div class="v">17</div>
+          <p class="was">7 Tier 1 journals (AJG 2024 grade 3, 4 or 4*)</p>
+          <p class="l">Exactly the research reference list; one new fact (Meta, 2026c)</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== ① STARTING POINT ===================== -->
+    <section class="sec" aria-labelledby="h-1">
+      <h2 class="sh" id="h-1"><span class="num" aria-hidden="true">①</span>Starting point <span class="sub">What the research gave me, and the rule I set</span></h2>
+      <div class="stack" style="gap:var(--sp-4)">
+        <div class="body">
+          <p>My research draft was a full evidence review: five parts of findings, a trend table, a scenario table, a source-verification log, a 17-item reference list, seven evidence gaps and a self-check. Almost every claim had a page reference, a caveat and a footnote. It was written to be <b>checked</b>, not to be <b>looked at</b>.</p>
+          <p>My first realisation was that the poster could not just be the research made smaller. Someone standing a few metres away, or an assessor scanning against a rubric, needs the argument first and the evidence second. The research already ended with a clear judgement, so I did not need to discover a thesis while designing. I needed to <b>stage</b> one: the verdict appears in the header badge before any evidence, and the rest of the poster earns it.</p>
+        </div>
+        <div class="stack">
+          <span class="k">The rubric I designed against (marks)</span>
+          <div class="mini-kpis">
+            <div class="mk"><div class="v">25</div><p class="l">Research &amp; evidence</p></div>
+            <div class="mk"><div class="v">25</div><p class="l">Futurist thinking &amp; scenarios</p></div>
+            <div class="mk"><div class="v">25</div><p class="l">Critical analysis &amp; implications</p></div>
+            <div class="mk"><div class="v">10</div><p class="l">Visual communication</p></div>
+            <div class="mk"><div class="v">15</div><p class="l">In-person presentation</p></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="insight"><b>The governing rule:</b> every element on the poster must either advance the answer to the question or show honestly where the answer is uncertain. Anything that only proved I had done the reading stayed in the research document.</p>
+
+      <figure>
+        <p class="ct">The workflow, file by file</p>
+        <ol class="pipe" aria-label="Workflow from research to final poster">
+          <li class="node"><span class="n">1</span><h3>Evidence review</h3><span class="f">Can Facebook Stay Relevant by 2031_ … .md</span><span class="what">5 parts · 17 sources · 7 evidence gaps</span></li>
+          <li class="node"><span class="n">2</span><h3>Build brief</h3><span class="f">facebook-2031-infographic-prompt.md</span><span class="what">Rubric, hard constraints, one <code>DATA</code> object</span></li>
+          <li class="node before"><span class="n">3</span><h3>Draft poster <span class="btag">BEFORE</span></h3><span class="f">index.backup-before-spacing.html</span><span class="what">1414 × 2000 px · dense, two typefaces</span></li>
+          <li class="node"><span class="n">4</span><h3>Revision brief</h3><span class="f">prompt.md</span><span class="what">Nine moves · no figure changed</span></li>
+          <li class="node after"><span class="n">5</span><h3>Final poster <span class="atag">AFTER</span></h3><span class="f">index.html</span><span class="what">2000 × 2828 px · A1 · 8 sections</span></li>
+          <li class="node"><span class="n">6</span><h3>Present &amp; export</h3><span class="f">Presenter Mode · <code>?export</code></span><span class="what">Speaker notes, A1 print, this report built in</span></li>
+        </ol>
+        <p class="cnote">Between steps 3 and 4 I also revised the research itself: the youth-safety settlement detail was added as Meta Platforms (2026c), and the poster carried it through.</p>
+      </figure>
+    </section>
+
+    <!-- ===================== ② SPINE ===================== -->
+    <section class="sec" aria-labelledby="h-2">
+      <h2 class="sh" id="h-2"><span class="num" aria-hidden="true">②</span>Giving the poster a spine <span class="sub">Know → Anticipate → Envisage → Implications</span></h2>
+      <div class="grid-side">
+        <div class="table-scroll">
+          <table class="stake sm">
+            <caption class="sr-only">Section names in the draft poster and the final poster, with the futures stage each one answers</caption>
+            <thead><tr><th scope="col">Draft heading <span class="btag">BEFORE</span></th><th scope="col">Final heading <span class="atag">AFTER</span></th><th scope="col">Futures stage</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="old"><span class="num">①</span>Baseline</th><td><b>What we know</b> · the current situation</td><td><span class="net split">Know</span></td></tr>
+              <tr><th scope="row" class="old"><span class="num">②</span>Three lenses of change</th><td><b>What we anticipate</b> · emerging trends</td><td><span class="net split">Anticipate</span></td></tr>
+              <tr><th scope="row" class="old"><span class="num">③</span>The causal chain</th><td><b>The challenge</b> · threat or opportunity?</td><td><span class="net split">Anticipate</span></td></tr>
+              <tr><th scope="row" class="old"><span class="num">④</span>Trends to 2031</th><td><b>Trends to 2031</b> · drivers of change (T · S · E · P)</td><td><span class="net split">Anticipate</span></td></tr>
+              <tr><th scope="row" class="old"><span class="num">⑤</span>2031 scenarios</th><td><b>What we envisage: Facebook in 2031</b></td><td><span class="net flat">Envisage</span></td></tr>
+              <tr><th scope="row" class="old"><span class="num">⑥</span>Who wins, who loses</th><td><b>Implications</b> · users · creators · brands · business model</td><td><span class="net up">Implications</span></td></tr>
+              <tr><th scope="row" class="old"><span class="num">⑦</span>So what for Meta?</th><td><b>Strategic implications for Meta</b> <span class="itag">AUTHOR'S INTERPRETATION</span></td><td><span class="net up">Implications</span></td></tr>
+              <tr><th scope="row" class="old"><span class="num">⑧</span>What we don't know yet</th><td><b>Uncertainty &amp; evidence gaps</b></td><td><span class="net up">Implications</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="stack body">
+          <p>The research was organised by my own working parts: baseline, three lenses, trends and chain, scenarios, stakeholders. That order made sense to me, but its labels were internal. I relabelled the same material with the futures framework my module marks against, so <b>each section name now tells the marker which part of the brief it answers</b>. The content barely changed.</p>
+          <p>A small “futures path” strip in the header (KNOW ① → ANTICIPATE ② ③ ④ → ENVISAGE ⑤ → IMPLICATIONS ⑥ ⑦ ⑧) shows the route before the reader starts.</p>
+          <p class="fact">The numbers ① to ⑧ double as <b>Presenter Mode keys</b>, so I can say “look at ⑤” in the room.</p>
+          <p class="fact">Layout: ① to ⑥ now run at full width, so ④ and ⑤ are no longer squeezed side by side; the last row splits <b>7 : 5</b> between ⑦ and ⑧.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ③ ANSWER ===================== -->
+    <section class="sec" aria-labelledby="h-3">
+      <h2 class="sh" id="h-3"><span class="num" aria-hidden="true">③</span>Answering the question plainly <span class="sub">One sentence, said twice</span></h2>
+      <div class="ba">
+        <div class="b"><span><span class="btag">BEFORE</span> <span class="k" style="display:inline">Draft thesis</span></span>
+          <p>Facebook, within Meta's Family of Apps, remains commercially powerful yet has a measurable relevance gap among 13–24s. Evidence best supports “Profitable but ageing” — not collapse and not full reinvention.</p></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="a"><span><span class="atag">AFTER</span> <span class="k" style="display:inline">Final thesis + direct answer</span></span>
+          <p>Facebook remains commercially powerful but has a clear relevance gap among 13–24s.</p>
+          <p><span class="itag">INTERPRETATION</span> <b>Can Facebook reinvent itself? Partly: it is reinventing its feed (AI video), not its audience.</b></p></div>
+      </div>
+      <p class="body">The research answers the question in a way that is hedged and correct, but never in one breath. The draft thesis carried the verdict, the caveats and the FoA qualification all at once; on a poster, each of those has its own place. So I cut the thesis to one sentence and wrote a direct answer by putting two findings next to each other:</p>
+      <div class="eq" role="group" aria-label="How the direct answer was derived">
+        <div class="t"><span class="k">AI-personalisation trend</span>Facebook is drifting from a social graph to a recommended entertainment feed; Reels time is at record highs.</div>
+        <div class="op" aria-hidden="true">+</div>
+        <div class="t"><span class="k">Demographic evidence</span>The audience is not getting younger: 31% of US teens use Facebook, 3% “almost constantly”; adults 30–49 peak at 80%.</div>
+        <div class="op" aria-hidden="true">=</div>
+        <div class="t res"><span class="k" style="color:var(--mid)">My reading <span class="itag">INTERPRETATION</span></span><b>Partly:</b> it is reinventing its feed (AI video), not its audience.</div>
+      </div>
+      <p class="caveat"><b>Placement:</b> the answer appears in the header's verdict badge and again at the top of the scenario verdict box, so the poster opens and closes on the same sentence. It is tagged INTERPRETATION because it is my reading, not a sourced fact.</p>
+    </section>
+
+    <!-- ===================== ④ THREE HABITS ===================== -->
+    <section class="sec" aria-labelledby="h-4">
+      <h2 class="sh" id="h-4"><span class="num" aria-hidden="true">④</span>Three research habits made visual <span class="sub">Each rule in the research became a visual device</span></h2>
+      <div class="lenses">
+        <div class="lens">
+          <h3 class="lens-h">Evidence vs projection</h3>
+          <p>In the research I labelled projections in italics with the word “Projection”. On the poster this became a system.</p>
+          <div class="sample" aria-label="Example of the device">
+            <span class="k">As it appears on the poster</span>
+            <p class="ev">US teens 31%, adults 30–49 peak at 80%; Irish reach −1.9% <span class="c">(Pew Research Center, 2025; Gottfried &amp; Park, 2025; Kemp, 2026)</span></p>
+            <p class="pj proj"><span class="ptag">PROJECTION</span>Audience skews older: today's 30–49 core becomes 35–54; teen use stays low</p>
+          </div>
+          <ul class="dots">
+            <li>Solid rules for evidence; dashed borders and a PROJECTION tag for anything about 2031</li>
+            <li>A legend in the header and a “Highlight projections” button that pulses every projected element</li>
+            <li>Italic means one thing only: projected text. I removed it from quotes, headings and the verdict, because if italics meant several things they would stop meaning anything</li>
+          </ul>
+        </div>
+        <div class="lens">
+          <h3 class="lens-h">Family-of-Apps honesty</h3>
+          <p>The research repeatedly warns that Meta does not report Facebook-only users or revenue.</p>
+          <div class="sample" aria-label="Example of the device">
+            <span class="k">As it appears on the poster</span>
+            <div><span class="mkv">US$63.1bn</span><br>FoA ad revenue, Q3 2026 <b style="color:var(--accent)">+26% year on year</b> <span class="c">(Meta Platforms, 2026b)</span></div>
+            <p class="caveat" style="margin:0"><b>Caveat:</b> Meta reports Family-of-Apps (FoA) figures only; Facebook's own trend is inferred (Meta Platforms, 2026a).</p>
+          </div>
+          <ul class="dots">
+            <li>Every Meta number says “FoA”, and the legend defines it</li>
+            <li>Section ① carries a one-line caveat</li>
+            <li>The longer caveat (ad reach is not an active-user count) moved into the tooltip on the Irish tile, where it applies</li>
+          </ul>
+        </div>
+        <div class="lens">
+          <h3 class="lens-h">Marking my interpretation</h3>
+          <p>The research separated “What the sources state” from “Interpretation”. The poster keeps that line visible.</p>
+          <div class="sample" aria-label="Example of the device">
+            <span class="k">As it appears on the poster</span>
+            <p><span class="itag">INTERPRETATION</span> Becoming a platform for the middle-aged and older.</p>
+            <p>Net (author's view): <span class="net up">▲ Gains</span> <span class="net flat">◆ Mixed</span> <span class="net down">▼ Exposed</span></p>
+          </div>
+          <ul class="dots">
+            <li>Anything that is my reading carries an INTERPRETATION tag or the label “author's view”</li>
+            <li>Applied to: the demographic insight, the direct answer, the net position column, the scenario axes and the whole of section ⑦</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ⑤ SECTION BY SECTION ===================== -->
+    <section class="sec" aria-labelledby="h-5">
+      <h2 class="sh" id="h-5"><span class="num" aria-hidden="true">⑤</span>Section by section <span class="sub">What I kept, what I cut and what I added</span></h2>
+      <div class="table-scroll">
+        <table class="stake sm">
+          <caption class="sr-only">For each poster section: the research it comes from, what was kept, what was cut or moved, and what was added</caption>
+          <thead><tr><th scope="col" style="width:170px">Poster section</th><th scope="col" style="width:140px">From the research</th><th scope="col">Kept</th><th scope="col">Cut, moved or added</th><th scope="col" style="width:100px">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="num">①</span>What we know</th><td>Part 1 · Baseline</td>
+              <td>Six numbers for scale and the Irish angle: 3.64bn FoA daily active people; US$63.1bn Q3 ad revenue (+26%); US$196.2bn for 2025 (+22%); impressions +10%, price per ad +14%; 2.55m Irish ad reach (−1.9%); 33% Irish weekly news use</td>
+              <td><span class="cut">Cut:</span> the under-5% violating-accounts estimate and the 10-K product list (true, but they don't move the argument). “YoY” written as “year on year”.</td>
+              <td><span class="net flat">Trimmed</span></td></tr>
+            <tr><th scope="row"><span class="num">②</span>What we anticipate</th><td>Part 2 · A, B, C</td>
+              <td>Label-gap chart (85% support labels, 34% have seen one); engagement-vs-trust seesaw; the limitation note; three advertising mini-KPIs</td>
+              <td><span class="add">Merged:</span> teen funnel + adult columns → one bar chart, 3% to 80%. <span class="cut">Cut:</span> 44% waffle (folded into a footnote); GDPR diverging bars → one cited line; headwinds cut to three; advertising quote and “Meta names TikTok” dropped.</td>
+              <td><span class="net split">Merged</span></td></tr>
+            <tr><th scope="row"><span class="num">③</span>The challenge</th><td>Part 3 · Chain test</td>
+              <td>The five-link causal chain, each link with a strength badge (Supported / Partly supported / Weak / No verified evidence)</td>
+              <td><span class="add">Added:</span> arrow weight shows evidence strength; the weakest link is drawn broken in red with a counter-note (FoA ad revenue +26%); a box shows the US$9.9bn Q3 charge for a 52-state youth-safety settlement worth up to about US$18.59bn (Meta, 2026c).</td>
+              <td><span class="net split">Reframed</span></td></tr>
+            <tr><th scope="row"><span class="num">④</span>Trends to 2031</th><td>Section 2 · Trend table</td>
+              <td>Four trends as four columns: evidence (solid rule) above projection (dashed, italic); T/S/E/P tags on each</td>
+              <td><span class="cut">Cut:</span> the impact column (covered in ⑤ and ⑥) and the “redirect” drivers (one was already marked “Insufficient verified evidence”). Drivers reduced to one ▲ / ▼ line.</td>
+              <td><span class="net flat">Trimmed</span></td></tr>
+            <tr><th scope="row"><span class="num">⑤</span>What we envisage</th><td>Part 4 · Section 3 scenario table</td>
+              <td>Three scenarios, each with two evidence bullets, two triggers, plausibility and the verdict</td>
+              <td><span class="add">Added:</span> a “Facebook in 2031” vision per card; a 2×2 matrix (trust in the feed × youth renewal, author's framing, Wright et al., 2013). <span class="cut">Moved:</span> per-card signals → one shared 2026 → 2031 signposts strip of six chips.</td>
+              <td><span class="net up">New</span></td></tr>
+            <tr><th scope="row"><span class="num">⑥</span>Implications</th><td>Part 5 · Stakeholders</td>
+              <td>Five stakeholders, each with how they're affected, an opportunity and a risk; the theory lens moved into the heading</td>
+              <td><span class="add">Added:</span> a “Net (author's view)” column (Gains · Mixed · Exposed · Gains now / exposed later); the central tension in plainer words.</td>
+              <td><span class="net split">Reframed</span></td></tr>
+            <tr><th scope="row"><span class="num">⑦</span>Strategic implications</th><td>None: the research stopped at analysis</td>
+              <td>—</td>
+              <td><span class="add">Added:</span> three implications (Provenance as a feature · Utility, not attention · Hedge the ad model), two cited sentences each. <span class="cut">Cut:</span> the draft's “Rests on” lines, because the citations already do that job.</td>
+              <td><span class="net up">New</span></td></tr>
+            <tr><th scope="row"><span class="num">⑧</span>Uncertainty &amp; gaps</th><td>Section 6 · Seven gaps</td>
+              <td>The four gaps that matter most: Facebook-only users and revenue, Irish engagement by age, why 13–24s prefer rivals, share of AI content in feeds; each → the source that could close it</td>
+              <td><span class="cut">Cut for space:</span> Irish ad spend, Data Protection Commission decisions and generational-cohort theory (real but secondary).</td>
+              <td><span class="net flat">Trimmed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid2">
+        <p class="insight"><b>Too many small charts.</b> The draft's second row had a teen funnel, a generational column chart, a waffle and a GDPR diverging-bar chart, and two of them told the same story. Reading straight down one merged chart, from 3% to 80%, shows the generational gap more directly than two charts did. One footnote gives both sample sizes, because they come from separate Pew surveys.</p>
+        <p class="insight"><b>“The chain breaks in the middle.”</b> This was the most interesting finding in the whole project, so I wanted the diagram to <b>show</b> it, not just state it. It tests the common claim that AI content will drive advertisers away, and finds it unsupported: compliance spend is driven by youth-safety litigation and regulation.</p>
+      </div>
+      <div class="grid2">
+        <div class="stack">
+          <span class="k">Making the scenarios imaginable <span class="ptag">PROJECTION</span></span>
+          <p class="body">The research scenarios were rigorous evidence tables, but hard to picture: a problem for a section called “What we envisage”. Each card now opens with a short vision of who uses Facebook, what the feed is like and how it makes money, built only from material already in the research. These are the most speculative words on the poster, so they get the full projection treatment and sit <b>above</b> the evidence bullets, so the reader can check each picture against its support.</p>
+        </div>
+        <div class="stack">
+          <span class="k">An honest 2×2 <span class="itag">AUTHOR'S FRAMING</span></span>
+          <p class="body">The matrix is mine; the research doesn't contain it. I chose its two axes because they are the two uncertainties the earlier sections expose: the broken trust link in ③ and the demographic gap in ②. The fourth quadrant (AI video wins youth while trust erodes) is shown as a wildcard and deliberately not developed, which is honest about what my evidence can carry.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ⑥ DESIGN SYSTEM ===================== -->
+    <section class="sec" aria-labelledby="h-6">
+      <h2 class="sh" id="h-6"><span class="num" aria-hidden="true">⑥</span>Making it readable <span class="sub">The design system, draft vs final</span></h2>
+      <div class="grid-side">
+        <div class="table-scroll">
+          <table class="stake sm">
+            <caption class="sr-only">Design system changes from the draft poster to the final poster</caption>
+            <thead><tr><th scope="col" style="width:110px">Element</th><th scope="col">Draft <span class="btag">BEFORE</span></th><th scope="col">Final <span class="atag">AFTER</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Canvas</th><td class="old">1414 × 2000 px; print zoom 1.58</td><td>2000 × 2828 px in one pair of constants (<code>PW</code>, <code>PH</code>); <code>@page</code> 594 × 841 mm, an exact A1 page</td></tr>
+              <tr><th scope="row">Typefaces</th><td class="old">Helvetica Neue + Georgia serif for numerals, the title word, quotes and the verdict</td><td>Helvetica Neue only, with Helvetica and Arial as fallbacks</td></tr>
+              <tr><th scope="row">Weights</th><td class="old">300 · 400 · 600 · 700</td><td>300 · 400 · 700</td></tr>
+              <tr><th scope="row">Type ramp</th><td class="old">10 · 11.3 · 14 · 26 · 56 px</td><td>13 · 15.5 · 19 · 34 · 72 px</td></tr>
+              <tr><th scope="row">Line height</th><td class="old">1.18 body, ad-hoc values near 1.08–1.12</td><td>Two tokens: 1.25 body, 1.14 tight UI text</td></tr>
+              <tr><th scope="row">Spacing</th><td class="old">Hard-coded half-pixel gaps; 6 px between sections</td><td>Custom-property scale 4 · 8 · 10 · 18 px; 18 px between sections</td></tr>
+              <tr><th scope="row">Title</th><td class="old">“Reinvent” in serif italic</td><td>Light uppercase; “Reinvent” in bold upright accent blue</td></tr>
+              <tr><th scope="row">Italic</th><td class="old">Quotes, scenario names, verdict, tension, projections</td><td>Projection text about 2031 only</td></tr>
+              <tr><th scope="row">References</th><td class="old">9.6 px, 3 columns</td><td>13 px, 4 columns, filled column by column so the bottom-right corner stays clear</td></tr>
+              <tr><th scope="row">Charts</th><td class="old">SVG text at a fixed 10 px</td><td>viewBox width matches rendered width; chart text uses the same type tokens as the HTML</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="stack">
+          <figure aria-labelledby="c1-t">
+            <p class="ct" id="c1-t">Type ramp, draft vs final (px)</p>
+            <div class="ckey" aria-hidden="true"><span><i style="background:var(--mid-blue)"></i>Draft</span><span><i style="background:var(--accent)"></i>Final</span></div>
+            <div id="ramp-chart"></div>
+            <table class="sr-only">
+              <caption>Font size in pixels for each step of the type ramp, draft poster versus final poster</caption>
+              <thead><tr><th scope="col">Step</th><th scope="col">Draft (px)</th><th scope="col">Final (px)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Caption (xs)</th><td>10</td><td>13</td></tr>
+                <tr><th scope="row">Body (s)</th><td>11.3</td><td>15.5</td></tr>
+                <tr><th scope="row">Sub-head (m)</th><td>14</td><td>19</td></tr>
+                <tr><th scope="row">Heading (l)</th><td>26</td><td>34</td></tr>
+                <tr><th scope="row">Title (xl)</th><td>56</td><td>72</td></tr>
+              </tbody>
+            </table>
+            <p class="cnote">Every step grows by roughly a third, so the hierarchy is the same but readable at projection distance and in print.</p>
+          </figure>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="stack">
+          <span class="k">One typeface, five sizes, three weights</span>
+          <ul class="spec" aria-label="Type specimen">
+            <li><span class="sz">72 · 300/700</span><span class="smp" style="font:300 var(--fs-xl)/1 var(--sans);letter-spacing:-.025em;letter-spacing:-.02em">Aa <b style="color:var(--accent)">Aa</b> <span style="font-size:var(--fs-xs);letter-spacing:0;color:var(--ink-2)">light + bold accent</span></span></li>
+            <li><span class="sz">34 · 700</span><span class="smp" style="font:700 var(--fs-l)/1.1 var(--sans);text-transform:uppercase"><span style="font-weight:300;color:var(--accent)">⑤</span> What we envisage</span></li>
+            <li><span class="sz">19 · 400</span><span class="smp" style="font-size:var(--fs-m)">Earning from older users now</span></li>
+            <li><span class="sz">15.5 · 400</span><span class="smp" style="font-size:var(--fs-s)">Body copy, table cells and labels on the poster</span></li>
+            <li><span class="sz">13 · 400</span><span class="smp" style="font-size:var(--fs-xs);color:var(--ink-2)">Citations, footnotes and references (Kirk &amp; Givi, 2025)</span></li>
+          </ul>
+        </div>
+        <div class="stack">
+          <span class="k">Plain-English pass</span>
+          <p class="fact"><span class="btag">BEFORE</span> generative retrieval → <b>new AI ranking</b></p>
+          <p class="fact"><span class="btag">BEFORE</span> capex → <b>capital spending</b></p>
+          <p class="fact"><span class="btag">BEFORE</span> FCF → <b>free cash flow</b></p>
+          <p class="fact"><span class="btag">BEFORE</span> YoY → <b>year on year</b></p>
+          <p class="cnote">The poster is for people who haven't read my research; jargon makes them do translation work. Single lines replaced paragraphs: “The chain breaks in the middle.” · “Earning from older users now vs renewing the network as young users drift away.”</p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <span class="k">Palette (unchanged: WCAG-AA, colour never the only signal)</span>
+        <div class="swatches">
+          <div class="swatch"><i style="background:#3b5998"></i><div><b>Accent #3b5998</b><span>Numbers, kickers, rules · ≥ 6.4:1</span></div></div>
+          <div class="swatch"><i style="background:#1b2434"></i><div><b>Ink #1b2434</b><span>Body text · &gt; 13:1</span></div></div>
+          <div class="swatch"><i style="background:#dfe3ee"></i><div><b>Pale #dfe3ee</b><span>Thesis, caveats, tension</span></div></div>
+          <div class="swatch"><i style="background:#8b9dc3"></i><div><b>Mid blue #8b9dc3</b><span>Secondary rules, numerals</span></div></div>
+          <div class="swatch"><i style="background:linear-gradient(90deg,#256f5b 0 33.3%,#8c5800 33.3% 66.6%,#a23a2c 66.6%)"></i><div><b>Scenario hues</b><span>Optimistic · middle · pessimistic, always with icon + label</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ⑦ REVISION BRIEF ===================== -->
+    <section class="sec" aria-labelledby="h-7">
+      <h2 class="sh" id="h-7"><span class="num" aria-hidden="true">⑦</span>How I wrote the revision brief <span class="sub">Draft poster → final poster in one prompt</span></h2>
+      <div class="impls">
+        <div class="impl"><span class="n" aria-hidden="true">1</span><h3>Set the role</h3><p>“A senior information designer and front-end engineer, the kind who edits graphics at the Financial Times or Reuters.” That role sets the standard for the edit.</p></div>
+        <div class="impl"><span class="n" aria-hidden="true">2</span><h3>Protect what works</h3><p>An explicit keep-list: the single <code>DATA</code> object, Presenter Mode with notes, tooltips, “Highlight projections”, the evidence/projection split, APA 7 citations, FoA labelling, the WCAG-AA palette and the screen-reader tables.</p></div>
+        <div class="impl"><span class="n" aria-hidden="true">3</span><h3>Name the problem and the guardrails</h3><p>Density, legibility and structure. “A disciplined redesign and copy edit, not a rebuild. Don't add any statistic that isn't in my research, and don't change any existing number.”</p></div>
+        <div class="impl"><span class="n" aria-hidden="true">4</span><h3>Give exact targets</h3><p>Every move names concrete values (px, mm, weights, wording), so the result can be checked line by line, not judged by taste.</p></div>
+        <div class="impl"><span class="n" aria-hidden="true">5</span><h3>Ask for proof</h3><p>The complete file, a changelog grouped by the moves, and three confirmations: no figure changed, the only new source is Meta 2026c, and every chart still has its screen-reader table.</p></div>
+        <div class="impl"><span class="n" aria-hidden="true">6</span><h3>Keep the order</h3><p>The brief runs from scale to type, then structure, then copy, with footer and export last, so each move works on a settled base.</p></div>
+      </div>
+      <div class="stack">
+        <span class="k">The moves, in the order I gave them</span>
+        <ol class="moves">
+          <li><b><span class="mn">1</span>Scale &amp; spacing</b>2000 × 2828 canvas, A1 print, 4/8/10/18 spacing tokens, line-height tokens</li>
+          <li><b><span class="mn">2</span>Typography</b>One typeface, three weights, ramp 13–72 px, italic = projection only</li>
+          <li><b><span class="mn">3</span>Structure</b>Futures-framework names, futures path, full-width ① to ⑥, 7 : 5 last row</li>
+          <li><b><span class="mn">4</span>Answer directly</b>One-sentence thesis, <code>meta.answer</code> in badge and verdict</li>
+          <li><b><span class="mn">5</span>Hard copy edit</b>Say less, say it plainly; jargon replaced; single-line verdicts</li>
+          <li><b><span class="mn">6</span>Simplify ②</b>Merged bar chart; waffle and GDPR chart folded; three headwinds</li>
+          <li><b><span class="mn">7</span>Update the chain</b>52-state settlement, Meta 2026c cited wherever litigation appears</li>
+          <li><b><span class="mn">8</span>Re-lay ④ and ⑤</b>Four trend columns; vision boxes; verdict + six signposts footer</li>
+          <li><b><span class="mn">9</span>Tighten ⑥ ⑦ ⑧</b>Lens line in heading, fixed table widths, two-sentence implications, four gaps</li>
+          <li><b><span class="mn">+</span>Footer &amp; export</b>13 px references in four columns, PDF button, <code>?export</code> mode</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== ⑧ PRESENT & INTEGRITY ===================== -->
+    <section class="sec" aria-labelledby="h-8">
+      <h2 class="sh" id="h-8"><span class="num" aria-hidden="true">⑧</span>Presenting, integrity and limits <span class="sub">A print document and a slide deck in one file</span></h2>
+      <div class="lenses">
+        <div class="lens">
+          <h3 class="lens-h">Built for the room</h3>
+          <p>Fifteen marks are for the in-person presentation, so I treated the poster as both a print document and a slide deck.</p>
+          <ul class="dots">
+            <li><b>Presenter Mode</b> zooms into each numbered section in turn and dims the rest</li>
+            <li><b>Speaker notes</b> hold my talking points, condensed from the research's “Interpretation” paragraphs, which were always the sentences I'd say out loud</li>
+            <li><b>Tooltips</b> carry the detail cut from the face of the poster: sample sizes, source corrections, the FoA disclaimer</li>
+            <li>A <b>“View AI process report”</b> button in the bottom-right corner opens this report inside the poster file, so my process is open to the marker; the report has its own PDF download</li>
+            <li><code>?export</code> turns off animation, controls and scaling for a clean full-size render</li>
+          </ul>
+        </div>
+        <div class="lens">
+          <h3 class="lens-h">Integrity checks</h3>
+          <ul class="gaps">
+            <li><span class="q ok" aria-hidden="true">✓</span><span>Exactly the 17 sources in my research reference list, and no others<span class="src">Tier 1 journals marked ◆: seven alongside SEC filings, Pew, RISJ, Ofcom, DataReportal and Irish legislation</span></span></li>
+            <li><span class="q ok" aria-hidden="true">✓</span><span>One new fact: the 52-state settlement<span class="src">From Meta Platforms (2026c), a source already in the research</span></span></li>
+            <li><span class="q ok" aria-hidden="true">✓</span><span>No existing figure changed<span class="src">Every number traces to a row in the verification log</span></span></li>
+            <li><span class="q ok" aria-hidden="true">✓</span><span>Wernerfelt et al. cited for its qualitative finding only<span class="src">Working-paper effect sizes were NOT VERIFIED and excluded</span></span></li>
+            <li><span class="q ok" aria-hidden="true">✓</span><span>Every chart keeps its screen-reader table</span></li>
+          </ul>
+        </div>
+        <div class="lens">
+          <h3 class="lens-h">Where I added my reading</h3>
+          <p>The poster adds my interpretation only in a few clearly tagged places:</p>
+          <ul class="dots">
+            <li>The direct answer <span class="itag">INTERPRETATION</span></li>
+            <li>The 2×2 scenario axes</li>
+            <li>The “Facebook in 2031” visions <span class="ptag">PROJECTION</span></li>
+            <li>The net positions in the stakeholder table</li>
+            <li>The three strategic implications in ⑦</li>
+          </ul>
+          <span class="k" style="margin-top:var(--sp-2)">What I left out, on purpose</span>
+          <ul class="gaps">
+            <li><span class="q x" aria-hidden="true">–</span><span>Three secondary evidence gaps<span class="src">Real, but less important to the argument, and space ran out</span></span></li>
+            <li><span class="q x" aria-hidden="true">–</span><span>Brand safety from the headwinds list<span class="src">It does its real work in the causal chain</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CLOSING ===================== -->
+    <section aria-labelledby="close-h">
+      <div class="tension">
+        <span class="qm" aria-hidden="true">“</span>
+        <div>
+          <h2 class="k" id="close-h">In one paragraph</h2>
+          <p>I treated my research as the evidence and the poster as the argument. I kept the research's discipline: FoA labelling, evidence versus projection, sourced versus interpreted, and stating openly what I don't know. Then I changed its shape. I reorganised it around the futures framework, merged and cut charts until each one carried a single point, made the verdict and a one-line answer visible from the first glance, and added pictures of Facebook in 2031 so the scenarios could be imagined, not just audited.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER: SOURCE FILES ===================== -->
+    <footer class="refs" aria-labelledby="refs-h">
+      <div class="refs-h">
+        <h2 id="refs-h">Source files for this report</h2>
+        <span class="note">All in the project folder; the poster's own 17 APA 7 references are listed on the poster.</span>
+        <span class="ph">Kevin Shaji Kulathunkal · B00132429 · Market Dynamics · December 2026</span>
+      </div>
+      <ol class="reflist">
+        <li><b>Research draft.</b> Can Facebook Stay Relevant by 2031_ Evidence on Demographics, AI Content and Advertising.md: evidence review, trend and scenario tables, verification log, references, evidence gaps.</li>
+        <li><b>Build brief.</b> facebook-2031-infographic-prompt.md: rubric, hard constraints and the <code>DATA</code> block for the first poster.</li>
+        <li><b>Draft poster.</b> index.backup-before-spacing.html: 1414 × 2000 px, the “before” state.</li>
+        <li><b>The prompt I used.</b> prompt.md: the revision brief I wrote to turn the draft poster into the final one (the nine moves, plus footer and export).</li>
+        <li><b>Final poster.</b> index.html: 2000 × 2828 px, A1, with Presenter Mode and export.</li>
+        <li><b>Design notes.</b> design-thinking-outline.md: my reasoning behind each decision.</li>
+      </ol>
+      <div class="prompt-box" aria-labelledby="prompt-h">
+        <div class="pb-h"><h3 class="k" id="prompt-h">The prompt I used · prompt.md (full text)</h3><span class="c">Reproduced word for word, 12 paragraphs. Section ⑦ explains how it is built.</span></div>
+        <blockquote>
+          <p>You are a senior information designer and front-end engineer, the kind who edits graphics at the Financial Times or Reuters, and you are helping me revise my academic poster. I've attached the current <code>index.html</code>: my single-file, dependency-free infographic "Can Facebook Reinvent Itself to Stay Relevant by 2031?". I've also attached my revised research document. Keep everything that already works: the single <code>DATA</code> object driving inline-SVG charts, the Presenter Mode with speaker notes, hover tooltips, "Highlight projections", the strict visual split between evidence and projection, APA 7 citations on every figure, Family-of-Apps (FoA) labelling, the WCAG-AA palette and the screen-reader tables behind every chart. The problems are density, legibility and structure. At projection distance and in print the poster feels cramped, over-written and typographically busy, and its section names don't follow the futures framework my module marks against. Treat this as a disciplined redesign and copy edit, not a rebuild. Don't add any statistic that isn't in my research, and don't change any existing number.</p>
+          <p>First, scale and spacing. Move the canvas from 1414 × 2000 px to 2000 × 2828 px, the true A-series ratio. Put the canvas size in one pair of JS constants (<code>PW</code>, <code>PH</code>) that stay in sync with the CSS, and make the print stylesheet produce an exact A1 page (<code>@page size: 594mm 841mm</code>, margin 0, the zoom set so that 2000 px fills 594 mm). Leave a comment explaining the A3 fallback. Replace every hard-coded half-pixel gap with a small spacing scale held in CSS custom properties (4, 8, 10 and 18 px), and use it consistently for section gaps, card padding, list rhythm and table cells. Section spacing should go from roughly 6 px to 18 px so each block can breathe. Add line-height tokens (1.25 for body, 1.14 for tight UI text) and remove the ad-hoc values near 1.08–1.12. Draw charts with viewBox widths that match their rendered pixel width, so SVG text renders at its true size, and set all chart text from the same type tokens as the HTML.</p>
+          <p>Second, typography. Use one typeface only, Helvetica Neue with Helvetica and Arial as fallbacks, and remove Georgia and every serif entirely. Allow only three weights, 300, 400 and 700, and keep a strict five-step ramp sized for the bigger canvas: 13, 15.5, 19, 34 and 72 px. The title becomes light uppercase with the word "Reinvent" in bold upright accent blue, not serif italic. Section headings become bold uppercase with light numerals. Make italic mean one thing across the whole poster: projection text about 2031. So the insight quotes, the scenario names, the verdict and the central-tension quote all become upright sans, set apart by a left rule or tint instead.</p>
+          <p>Third, structure. Rename the sections so the poster reads as a futures argument: ① "What we know — the current situation", ② "What we anticipate — emerging trends: demographics · AI content · advertising", ③ "The challenge — threat or opportunity? How the forces interact", ④ "Trends to 2031 — drivers of change (T · S · E · P) · ▲ accelerates · ▼ slows", ⑤ "What we envisage: Facebook in 2031 — three plausible futures", ⑥ "Implications — users · creators · brands &amp; advertisers · business model", ⑦ "Strategic implications for Meta" with the AUTHOR'S INTERPRETATION tag, and ⑧ "Uncertainty &amp; evidence gaps". In the header, next to the subtitle, add a small "futures path" breadcrumb: KNOW ① → ANTICIPATE ② ③ ④ → ENVISAGE ⑤ → IMPLICATIONS ⑥ ⑦ ⑧. Stack sections ① to ⑥ at full width, so ④ and ⑤ are no longer squeezed side by side, and split the last row 7 to 5 columns between ⑦ and ⑧. Replace the placeholders with my details: Kevin Shaji Kulathunkal · B00132429 · Market Dynamics · Lecturer: Bairbre. Update the presenter titles and speaker notes to match the new names.</p>
+          <p>Fourth, answer the question directly. Cut the thesis to one sentence: "Facebook remains commercially powerful but has a clear relevance gap among 13–24s." Add a <code>meta.answer</code> field: "Can Facebook reinvent itself? Partly: it is reinventing its feed (AI video), not its audience." Show it in bold, with an INTERPRETATION tag, inside the header's verdict badge, and again at the top of the scenario verdict box. Shorten the subtitle to "Demographics · AI content · advertising · Ireland, US, global". Reword the context line so it names all four forces (tech, social, economic and political). Add "FoA = Meta's Family of Apps" to the legend.</p>
+          <p>Fifth, a hard copy edit throughout. Every label, tile, bullet and cell should say less and say it plainly. Write "year on year", not "YoY". Replace jargon: "generative retrieval" becomes "new AI ranking", "capex" becomes "capital spending", and "FCF" becomes "free cash flow". Cut the baseline caveat to one sentence headed "Caveat:". Shorten KPI labels so none wraps more than twice. Reduce the scenario verdict, the chain verdict ("The chain breaks in the middle."), the central tension ("Earning from older users now vs renewing the network as young users drift away."), the wildcard and the method notes to single crisp lines. Body copy should end up clearly shorter than v1.</p>
+          <p>Sixth, simplify the visuals in ②, because there are too many small charts. Merge the teen funnel and the generational column chart into one horizontal bar chart with five rows: teens who use Facebook, use it daily and use it almost constantly, then all US adults and adults 30–49 (peak) in the lighter bar colour. Add one footnote giving both sample sizes. Remove the 44% waffle and fold that statistic into the label-gap chart's footnote ("44% feel able to spot AI, but confidence ≠ ability"). Replace the GDPR diverging-bar chart with one cited fact line. Cut the headwinds list to three items (iOS, EU less-personalised ads, Irish online safety codes). Drop the advertising insight quote and the "Meta names TikTok" line. Keep the engagement-vs-trust seesaw and the limitation note, shortened.</p>
+          <p>Seventh, update the causal chain with the new evidence in my research. The US$9.9bn Q3 charge belongs to a youth-safety settlement with 52 US state attorneys general worth up to about US$18.59bn. Add the source to the reference list as Meta Platforms, Inc. (2026c, October 21), Meta reports third quarter 2026 results [Press release], and cite it in the chain, the trends, the stakeholder table and the implications wherever the litigation appears. Scale the chain diagram (nodes, icons, text) to the wider canvas.</p>
+          <p>Eighth, re-lay ④ and ⑤. In ④, turn the four trends into four equal columns separated by hairlines. Each column holds the evidence (solid rule) above the italic PROJECTION box. Remove the "Impact" line and the "redirect" driver, and reduce the drivers to one line: "Drivers: ▲ accelerant (green) ▼ brake (red)". In ⑤, keep the 2×2 matrix on the left spanning two rows, and lay the three scenario cards side by side to its right. Inside each card, put the kind, the plausibility gauge and the VERDICT ribbon on one line and the scenario name on its own line beneath them. Then add a new "Facebook in 2031" vision paragraph, italic in a dashed-edge box, that pictures who uses Facebook, what the feed is like and how it makes money. Write each vision only from evidence already on the poster. Below the vision, keep just two evidence bullets and two triggers per card, and drop the per-card signals. Under the cards, run a two-column footer: the verdict box (answer + verdict) on the left, and the 2026 → 2031 signposts on the right, cut to six chips in a three-column grid.</p>
+          <p>Ninth, tighten ⑥, ⑦ and ⑧. In ⑥, move the stakeholder-theory lens line up into the heading row, right-aligned. Put the five-row table and the central-tension box side by side, with the table fluid and the tension box about 330 px wide. Give the table fixed widths for the stakeholder, "how affected" and "net" columns, and relabel the net column "Net (author's view)". In ⑦, shorten the titles ("Provenance as a feature", "Utility, not attention", "Hedge the ad model"), cut each body to two cited sentences, and delete the "Rests on" lines. In ⑧, keep the four most important gaps and show each closing source after a "→" instead of "Close via:".</p>
+          <p>Finally, the footer and export. Set the references in four columns at the 13 px body-small size, not the unreadable 9.6 px. Fill the columns one after another at a fixed height, so the last column ends short and leaves the bottom-right corner clear. Put a "Download AI conversation PDF" button there: an accent-blue pill with a download icon, linking to <code>ai-conversation.pdf</code> next to <code>index.html</code>. In the fit-to-screen view, reserve about 60 px at the bottom so the floating controls never cover that button. Add an <code>?export</code> URL parameter that turns off the entrance animation, hides the controls and removes the scaling transform, so I can render a clean, full-size PNG or PDF with a headless browser.</p>
+          <p>Return the complete revised <code>index.html</code>. Then give a short changelog grouped under the nine headings above, and confirm three things: no figure changed, the only new source is Meta 2026c, and every chart still has its screen-reader table.</p>
+        </blockquote>
+      </div>
+    </footer>
+  </article>
+
+  <div id="tip" role="tooltip" hidden></div>
+  <button type="button" class="report-pdf" id="report-pdf" title="Download this report as a PDF (opens the print dialog: choose “Save as PDF”)">
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" /></svg>
+    Download report <small>PDF</small>
+  </button>
+
+  <script>
+    /* Type-ramp chart: paired horizontal bars, axis from zero, direct labels. */
+    (function () {
+      const rows = [
+        { step: "Caption (xs)", a: 10, b: 13 },
+        { step: "Body (s)", a: 11.3, b: 15.5 },
+        { step: "Sub-head (m)", a: 14, b: 19 },
+        { step: "Heading (l)", a: 26, b: 34 },
+        { step: "Title (xl)", a: 56, b: 72 }
+      ];
+      const W = 380, L = 96, R = 34, bh = 11, gap = 2, rowH = 36, top = 6, max = 80;
+      const H = top + rows.length * rowH + 22;
+      const x = v => L + (v / max) * (W - L - R);
+      let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="c1-t c1-d"><desc id="c1-d">Every type size grew: caption 10 to 13 px, body 11.3 to 15.5, sub-head 14 to 19, heading 26 to 34, title 56 to 72 px.</desc>`;
+      [0, 20, 40, 60, 80].forEach(t => {
+        s += `<line class="${t ? "grid" : "zero"}" x1="${x(t)}" x2="${x(t)}" y1="${top - 2}" y2="${H - 18}"/>` +
+          `<text class="tick" x="${x(t)}" y="${H - 4}" text-anchor="middle">${t}</text>`;
+      });
+      rows.forEach((r, i) => {
+        const y = top + i * rowH + 6;
+        const tip = `<b>${r.step}</b><br>Draft: ${r.a} px → Final: ${r.b} px`;
+        s += `<g tabindex="0" data-tip="${tip.replace(/"/g, "&quot;")}" aria-label="${r.step}: draft ${r.a} px, final ${r.b} px">` +
+          `<rect class="hit" x="0" y="${y - 6}" width="${W}" height="${rowH}" fill="transparent"/>` +
+          `<text class="lbl" x="${L - 8}" y="${y + bh + 3}" text-anchor="end">${r.step}</text>` +
+          `<path class="bB" d="${bar(x(0), y, x(r.a), bh)}"/>` +
+          `<path class="bA" d="${bar(x(0), y + bh + gap, x(r.b), bh)}"/>` +
+          `<text class="val" x="${x(r.a) + 4}" y="${y + bh - 1.5}" style="font-weight:400;fill:var(--ink-2)">${r.a}</text>` +
+          `<text class="val" x="${x(r.b) + 4}" y="${y + 2 * bh + gap - 1.5}">${r.b}</text></g>`;
+      });
+      document.getElementById("ramp-chart").innerHTML = s + "</svg>";
+
+      /* bar anchored square at the baseline, 4px rounded data end */
+      function bar(x0, y, x1, h) {
+        const r = Math.min(4, (x1 - x0) / 2, h / 2);
+        return `M${x0},${y}H${x1 - r}Q${x1},${y} ${x1},${y + r}V${y + h - r}Q${x1},${y + h} ${x1 - r},${y + h}H${x0}Z`;
+      }
+
+      document.getElementById("report-pdf").addEventListener("click", () => window.print());
+
+      const tipEl = document.getElementById("tip");
+      function show(el, cx, cy) {
+        tipEl.innerHTML = el.getAttribute("data-tip");
+        tipEl.hidden = false;
+        const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+        tipEl.style.left = Math.min(cx + 14, innerWidth - w - 8) + "px";
+        tipEl.style.top = Math.max(8, cy - h - 10) + "px";
+      }
+      document.querySelectorAll("[data-tip]").forEach(el => {
+        el.addEventListener("mousemove", e => show(el, e.clientX, e.clientY));
+        el.addEventListener("mouseleave", () => { tipEl.hidden = true });
+        el.addEventListener("focus", () => { const b = el.getBoundingClientRect(); show(el, b.left + 100, b.top) });
+        el.addEventListener("blur", () => { tipEl.hidden = true });
+      });
+    })();
+  </script>
+  </template>
+  <div id="report-view" role="dialog" aria-modal="true" aria-label="AI process report" hidden>
+    <div class="rv-bar">
+      <button type="button" id="rv-back" title="Back to the poster (Esc)">← Back to poster (Esc)</button>
+      <span class="rv-t">AI process report · How I built this poster</span>
+    </div>
+    <iframe id="report-frame" title="AI process report"></iframe>
+  </div>
+  <!-- PROCESS-REPORT:END -->
 
   <script>
     /* ==========================================================================
@@ -2708,7 +3926,8 @@
         <td>${withCites(s.risk)}</td>
         <td><span class="net ${s.dir}"><span aria-hidden="true">${arrow[s.dir]}</span> ${esc(s.net)}</span></td>
       </tr>`).join("")}</tbody></table>
-    <div class="tension"><span class="qm" aria-hidden="true">“</span><div><span class="k">Central strategic tension</span><p>${esc(DATA.centralTension)}</p></div></div></div>`;
+    <div class="side"><div class="tension"><span class="qm" aria-hidden="true">“</span><div><span class="k">Central strategic tension</span><p>${esc(DATA.centralTension)}</p></div></div>
+    <a class="qr-card" href="https://kevdevco.github.io/FB-Infographic-video/" target="_blank" rel="noopener"><img src="${QR_VIDEO}" alt="QR code linking to the video explainer"><span><span class="k">Video explainer</span><b>Scan to watch on your phone</b><small>7 min 43 s · kevdevco.github.io</small></span></a></div></div>`;
     }
 
     function renderImplications() {
@@ -2725,6 +3944,7 @@
     /* ==========================================================================
        FIT-TO-SCREEN + PRESENTER MODE
        ========================================================================== */
+    const QR_VIDEO = "data:image/png;base64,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AABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABAZe29T8/Av7TWOj3CM5p7zufe0Lk7nys9LXNvqIfokrVcshb4S36JLvnGBQAAUFFcAAAAFcUFAABQUVwAAAAVxQUAAFBRXAAAABXFBQAAUFFcAAAAFcUFAABQUVwAAAAVxQUAAFBRXAAAABXFBQAAUFFcAAAAFcUFAABQUVwAAAAVxQUAAFBRXAAAABXFBQAAUFFcAAAAFcUFAABQUVwAAAAVxQUAAFBRXAAAABXFBQAAUFFcAAAAFcUFAABQUVwAAAAVxQUAAFBRXAAAAJXb6QHut9bqLr737i7OpXTn6WmZa+7O5z6hjuLjzT3nTsulue+WuTfUzh9v7s8cl3zjAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgMrt9ABPaq3VXXzv3V2cS3N3nh7F9OJzzV2Lc34pXUt68blrmWvuzk1+ae7kc3m3XPKNCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACq30wM8qb336RHulE6+1uounkond1pezNy1OOd8B3N/ieaau/O5b8W5O/djcck3LgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKisvffpGe601jo9AmPMPedzzX1C09OSrsU5vzR353MfotTcc+6Gvpi5R5HH840LAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKrfTA/CP7b27i6+1uoub/NLcydOLzzX3tKTmnpa5T2gqXYudX5r7bpk7+Vxzb+hcvnEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABA5XZ6gCe19z49wjOauxaTX1prdRefu/NUuvPU3KPIi5l7FE3+eHN3zovxjQsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqt9MD3G/vfXqEb2etdXoEyKXnfO6Ly1ouzX0ruqEvJt353HM+9yi6oS/GNy4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACorL336Rm+nbVWd3E39PHc0EvpWni8uUeRx/NWvDT3rZju3Gl5MW7oJd+4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoLL23qdnuNNaq7u4tTxeunOn5ZLTcslpueS08Oc8RC9m7uM/l3P+YnzjAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgIriAgAAqCguAACAiuICAACoKC4AAICK4gIAAKgoLgAAgMrae5+e4U5rrdMj3MnOH8/OL6VrcVouWcvjzd05l+Y+oSa/ZPIXM/fHIuUbFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFQUFwAAQEVxAQAAVBQXAABARXEBAABUFBcAAEBFcQEAAFRupwe439779Ah3WmudHuEZpTd07s7nnnMeb+5DlE5uLZfmTj7X3J2b/NLcyXk837gAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooLAACgsvbep2fgX1prnR7hGaXnPN353Cd07lG0c/7c3NOSmvtW9BDx5zz+/DnfuAAAACqKCwAAoKK4AAAAKooLAACgorgAAAAqigsAAKCiuAAAACqKCwAAoKK4AAAAKooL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";
     const poster = $("#poster");
     const PW = 2000, PH = 2828; /* canvas size — keep in sync with .poster CSS */
     const steps = [...document.querySelectorAll("[data-step]")].sort((a, b) => a.dataset.step - b.dataset.step);
@@ -2787,7 +4007,38 @@
     document.addEventListener("focusin", e => { const t = e.target.closest && e.target.closest("[data-tip]"); t ? showTip(t) : hideTip(); });
     document.addEventListener("focusout", hideTip);
 
+    /* AI PROCESS REPORT: shown in an isolated iframe built from <template id="process-report"> */
+    const reportView = $("#report-view"), reportFrame = $("#report-frame");
+    let reportViaLink = false;
+    function openReport() {
+      if (!reportFrame.srcdoc) {
+        reportFrame.srcdoc = '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8">' +
+          '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+          '<title>How I Built the Facebook 2031 Poster — Process report</title></head><body>' +
+          $("#process-report").innerHTML + "</body></html>";
+      }
+      reportView.hidden = false; document.body.classList.add("report-open"); hideTip();
+      $("#rv-back").focus();
+    }
+    function closeReport() {
+      if (reportView.hidden) return;
+      reportView.hidden = true; document.body.classList.remove("report-open");
+      $(".ai-pdf").focus({ preventScroll: true });
+    }
+    function backToPoster() {
+      if (reportViaLink) { reportViaLink = false; history.back(); }
+      else { history.replaceState(null, "", location.pathname + location.search); closeReport(); }
+    }
+    addEventListener("hashchange", () => {
+      if (location.hash === "#process-report") { reportViaLink = true; openReport(); } else { reportViaLink = false; closeReport(); }
+    });
+    $("#rv-back").addEventListener("click", backToPoster);
+    reportFrame.addEventListener("load", () => {
+      try { reportFrame.contentDocument.addEventListener("keydown", e => { if (e.key === "Escape") backToPoster(); }); } catch (_) { }
+    });
+
     document.addEventListener("keydown", e => {
+      if (!reportView.hidden) { if (e.key === "Escape") backToPoster(); return; }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
       if (k === "Escape") { if (!tip.hidden) { hideTip(); return; } if (notesOpen) toggleNotes(); if (presenting) setPresenting(false); return; }
@@ -2822,6 +4073,7 @@
     } else {
       poster.style.transition = "none"; go(0); poster.offsetWidth; poster.style.transition = "";
     }
+    if (location.hash === "#process-report") openReport();
   </script>
 </body>
 
