@@ -37,11 +37,11 @@
       --wild-tint: #eceef3;
       /* ONE typeface, strict 5-size type ramp, 3 weights (300 / 400 / 700) */
       --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --fs-xs: 10.5px;
-      --fs-s: 12px;
-      --fs-m: 15px;
-      --fs-l: 28px;
-      --fs-xl: 60px;
+      --fs-xs: 13px;
+      --fs-s: 15.5px;
+      --fs-m: 19px;
+      --fs-l: 34px;
+      --fs-xl: 72px;
       --lh: 1.25;
       --lh-tight: 1.14;
       /* spacing scale */
@@ -49,7 +49,7 @@
       --sp-2: 8px;
       --sp-3: 10px;
       --sp-4: 18px;
-      --sp-5: 24px;
+      --sp-5: 18px;
       --gutter: 32px;
     }
 
@@ -122,24 +122,18 @@
     #s1,
     #s2,
     #s3,
+    #s4,
+    #s5,
     #s6 {
       grid-column: 1/-1
     }
 
-    #s4 {
-      grid-column: 1/6
-    }
-
-    #s5 {
-      grid-column: 6/13
-    }
-
     #s7 {
-      grid-column: 1/9
+      grid-column: 1/8
     }
 
     #s8 {
-      grid-column: 9/13
+      grid-column: 8/13
     }
 
     p {
@@ -184,7 +178,6 @@
       transition: opacity .4s
     }
 
-    #s5,
     #s8 {
       border-left: 1px solid var(--rule);
       padding-left: var(--sp-4);
@@ -233,13 +226,13 @@
 
     .tag {
       display: inline-block;
-      min-width: 17px;
-      height: 16px;
+      min-width: 20px;
+      height: 19px;
       padding: 0 4px;
       border: 1px solid var(--accent);
       border-radius: 8px;
       background: var(--white);
-      font: 700 var(--fs-xs)/14px var(--sans);
+      font: 700 var(--fs-xs)/17px var(--sans);
       text-align: center;
       font-style: normal;
       color: var(--accent);
@@ -320,7 +313,7 @@
       color: var(--ink-2);
       border-bottom: 1px solid var(--rule);
       padding-bottom: var(--sp-2);
-      margin-bottom: var(--sp-4)
+      margin-bottom: var(--sp-3)
     }
 
     .hdr-left {
@@ -348,10 +341,17 @@
       letter-spacing: -.025em
     }
 
+    .sub-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-3) var(--sp-5);
+      margin-top: var(--sp-3)
+    }
+
     .subtitle {
       font: 400 var(--fs-m)/1.3 var(--sans);
-      color: var(--ink-2);
-      margin-top: var(--sp-3)
+      color: var(--ink-2)
     }
 
     .verdict-badge {
@@ -381,6 +381,48 @@
       align-items: center;
       gap: var(--sp-2);
       font-size: var(--fs-xs)
+    }
+
+    .verdict-badge .vb-ans {
+      margin-top: var(--sp-2);
+      padding-top: var(--sp-2);
+      border-top: 1px solid var(--rule-2);
+      font-size: var(--fs-s);
+      line-height: var(--lh-tight);
+      color: var(--ink)
+    }
+
+    /* Futures path: KNOW → ANTICIPATE → ENVISAGE → IMPLICATIONS */
+    .fpath {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-3);
+      padding: 6px 14px;
+      background: var(--white);
+      border: 1px solid var(--rule)
+    }
+
+    .fp-step {
+      display: flex;
+      align-items: baseline;
+      gap: var(--sp-2)
+    }
+
+    .fp-step b {
+      font: 700 var(--fs-s)/1 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent)
+    }
+
+    .fp-step span {
+      font: 300 var(--fs-s)/1 var(--sans);
+      color: var(--ink-2)
+    }
+
+    .fp-arrow {
+      font: 300 var(--fs-m)/1 var(--sans);
+      color: var(--mid-blue)
     }
 
     .thesis {
@@ -447,7 +489,7 @@
     }
 
     .kpi {
-      padding: 12px 14px 10px;
+      padding: 10px 14px 8px;
       border-right: 1px solid var(--rule-2);
       display: flex;
       flex-direction: column;
@@ -469,21 +511,21 @@
     }
 
     .kpi .v {
-      font: 300 var(--fs-xl)/.9 var(--sans);
+      font: 300 calc(var(--fs-xl) * .76)/.9 var(--sans);
       letter-spacing: -.05em;
       white-space: nowrap;
       color: var(--accent)
     }
 
     .kpi .v small {
-      font-size: var(--fs-l);
+      font-size: calc(var(--fs-l) * .82);
       font-weight: 400;
       letter-spacing: -.02em;
       color: var(--ink)
     }
 
     .kpi .v .sep {
-      font-size: var(--fs-l);
+      font-size: calc(var(--fs-l) * .82);
       color: var(--mid-blue);
       margin: 0 2px;
       font-weight: 300
@@ -538,7 +580,7 @@
     .lens {
       display: flex;
       flex-direction: column;
-      gap: var(--sp-3);
+      gap: var(--sp-2);
       position: relative
     }
 
@@ -595,31 +637,6 @@
       line-height: var(--lh)
     }
 
-    .waffle-row {
-      display: flex;
-      gap: var(--sp-3);
-      align-items: center;
-      background: var(--white);
-      border: 1px solid var(--rule-2);
-      padding: 10px 12px
-    }
-
-    .waffle-row .w-big {
-      font: 300 var(--fs-xl)/.85 var(--sans);
-      color: var(--accent);
-      letter-spacing: -.04em;
-      flex: none
-    }
-
-    .waffle-row .w-big small {
-      font-size: var(--fs-l)
-    }
-
-    .waffle-row .w-txt {
-      font-size: var(--fs-s);
-      line-height: var(--lh)
-    }
-
     .seesaw {
       display: grid;
       grid-template-columns: 1fr 22px 1.08fr;
@@ -670,7 +687,7 @@
       content: "";
       position: absolute;
       left: 0;
-      top: 5.5px;
+      top: 7px;
       width: 4px;
       height: 4px;
       background: var(--mid-blue)
@@ -764,7 +781,7 @@
     .links {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      margin-top: var(--sp-3)
+      margin-top: var(--sp-2)
     }
 
     .link {
@@ -779,7 +796,7 @@
     }
 
     .link .why {
-      margin-top: var(--sp-2)
+      margin-top: var(--sp-1)
     }
 
     .badge {
@@ -841,20 +858,30 @@
     }
 
     /* ④ TRENDS TO 2031 */
+    #trends {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--gutter)
+    }
+
+    #trends>.cnote {
+      grid-column: 1/-1
+    }
+
     .trend {
-      padding: var(--sp-3) 0;
-      border-bottom: 1px solid var(--rule-2);
       display: flex;
       flex-direction: column;
-      gap: var(--sp-2)
+      gap: var(--sp-2);
+      position: relative
     }
 
-    .trend:first-child {
-      padding-top: 0
-    }
-
-    .trend:last-of-type {
-      border-bottom: 0
+    .trend:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 0;
+      bottom: 0;
+      border-left: 1px solid var(--rule)
     }
 
     .trend-top {
@@ -872,8 +899,10 @@
 
     .trend-grid {
       display: grid;
-      grid-template-columns: 1fr 1.08fr;
-      column-gap: var(--sp-3)
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-2);
+      flex: 1;
+      align-content: start
     }
 
     .trend .ev {
@@ -900,40 +929,43 @@
     }
 
     .drivers {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--sp-1) 6px
-    }
-
-    .drv {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--sp-1);
       font-size: var(--fs-xs);
-      border: 1px solid var(--rule);
-      background: var(--white);
-      border-radius: 10px;
-      padding: 2px 6px 2px 6px;
-      line-height: 1.15
+      color: var(--ink-2);
+      line-height: var(--lh-tight)
     }
 
-    .drv b {
-      color: var(--accent)
+    .drivers b {
+      color: var(--ink);
+      letter-spacing: .03em
     }
 
-    .drv .tag {
-      height: 14px;
-      line-height: 12px;
-      min-width: 14px;
-      padding: 0 2px
+    .drivers .dup {
+      color: var(--opt);
+      margin-left: 2px
+    }
+
+    .drivers .ddn {
+      color: var(--pes);
+      margin-left: 8px
     }
 
     /* ⑤ 2031 SCENARIOS */
     .scn-wrap {
       display: grid;
-      grid-template-columns: 276px 1fr;
+      grid-template-columns: 336px 1fr;
       column-gap: var(--sp-4);
       row-gap: var(--sp-3)
+    }
+
+    .scn-wrap .mx-col {
+      grid-row: span 2
+    }
+
+    .scn-foot {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      column-gap: var(--sp-3);
+      align-items: stretch
     }
 
     .mx-col {
@@ -949,8 +981,8 @@
     }
 
     .scn-cards {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--sp-3)
     }
 
@@ -975,8 +1007,9 @@
 
     .scn-h {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 4px 6px;
       margin-bottom: var(--sp-2)
     }
 
@@ -1002,6 +1035,7 @@
     }
 
     .scn-h h3 {
+      flex-basis: 100%;
       font: 700 var(--fs-m)/1.1 var(--sans)
     }
 
@@ -1025,8 +1059,8 @@
 
     .scn-body {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      column-gap: var(--sp-3)
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-2)
     }
 
     .scn-ev {
@@ -1050,7 +1084,7 @@
       content: "";
       position: absolute;
       left: 0;
-      top: 5.5px;
+      top: 7px;
       width: 4px;
       height: 4px;
       background: var(--accent)
@@ -1109,21 +1143,85 @@
       font: 400 var(--fs-s)/var(--lh) var(--sans)
     }
 
+    .verdict .v-ans {
+      margin-bottom: var(--sp-2);
+      color: var(--ink)
+    }
+
+    /* 2031 vision inside each scenario card (projection = italic) */
+    .scn-vision {
+      margin: 0 0 var(--sp-3);
+      padding: 6px 10px 7px;
+      border-left: 2px dashed var(--mid-bar);
+      background: rgba(223, 227, 238, .45)
+    }
+
+    .scn.mid .scn-vision {
+      background: rgba(255, 255, 255, .6)
+    }
+
+    .scn-vision .k {
+      margin-bottom: 2px
+    }
+
+    .scn-vision p {
+      font-style: italic;
+      line-height: var(--lh);
+      color: var(--ink)
+    }
+
+    /* "Facebook in 2031 at a glance" chips */
+    .glance {
+      grid-column: 1/-1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2) var(--sp-4);
+      align-items: center;
+      background: var(--white);
+      padding: 7px 12px
+    }
+
+    .glance li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-style: italic
+    }
+
+    .glance li .ico {
+      color: var(--accent)
+    }
+
+    .glance .g-h {
+      gap: var(--sp-2)
+    }
+
+    .glance .g-h .k {
+      margin: 0
+    }
+
+    .glance .gk {
+      color: var(--ink-2);
+      font-style: normal;
+      font-size: var(--fs-xs);
+      text-transform: uppercase;
+      letter-spacing: .04em
+    }
+
     /* Signposts: 2 rows × 4 cols straddling 2026 → 2031 arrow */
     .signposts {
-      grid-column: 1/-1;
       padding: 10px 12px 12px;
       background: var(--white)
     }
 
     .sp-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: var(--sp-2);
       font-size: var(--fs-xs);
       color: var(--ink-2);
-      margin-bottom: var(--sp-3);
-      white-space: nowrap
+      margin-bottom: var(--sp-3)
     }
 
     .sp-head b {
@@ -1133,16 +1231,9 @@
       letter-spacing: .03em
     }
 
-    .sp-head .lg {
-      margin-left: auto;
-      display: flex;
-      gap: 6px;
-      align-items: center
-    }
-
     .sp-track {
       display: grid;
-      grid-template-columns: 36px 1fr 36px;
+      grid-template-columns: 44px 1fr 44px;
       align-items: center;
       column-gap: var(--sp-2)
     }
@@ -1155,7 +1246,7 @@
 
     .sp-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       row-gap: var(--sp-3);
       column-gap: var(--sp-2);
       position: relative;
@@ -1224,7 +1315,7 @@
     .lensline {
       font-size: var(--fs-xs);
       color: var(--ink-2);
-      margin-bottom: var(--sp-2)
+      text-align: right
     }
 
     table {
@@ -1241,7 +1332,7 @@
     .stake td {
       text-align: left;
       vertical-align: top;
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-bottom: 1px solid var(--rule-2);
       font-size: var(--fs-s);
       line-height: var(--lh-tight)
@@ -1274,7 +1365,15 @@
       font: 700 var(--fs-s)/var(--lh-tight) var(--sans);
       color: var(--ink);
       white-space: nowrap;
-      width: 180px
+      width: 210px
+    }
+
+    .stake td:nth-child(2) {
+      width: 250px
+    }
+
+    .stake td:last-child {
+      width: 190px
     }
 
     .stake tbody th .ico {
@@ -1322,11 +1421,17 @@
       background: var(--pale)
     }
 
+    .stake-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      column-gap: var(--sp-4);
+      align-items: start
+    }
+
     .tension {
       display: flex;
       gap: var(--sp-3);
       align-items: flex-start;
-      margin-top: var(--sp-3);
       border-left: 4px solid var(--accent);
       background: var(--pale);
       padding: 10px 14px
@@ -1335,7 +1440,7 @@
     .tension .qm {
       font: 700 var(--fs-xl)/1 var(--sans);
       color: var(--accent);
-      height: 30px;
+      height: 36px;
       overflow: hidden;
       flex: none
     }
@@ -1358,7 +1463,7 @@
 
     .impl {
       display: grid;
-      grid-template-columns: 40px 1fr;
+      grid-template-columns: 48px 1fr;
       column-gap: var(--sp-3);
       align-content: start
     }
@@ -1382,13 +1487,6 @@
     .impl p {
       font-size: var(--fs-s);
       line-height: var(--lh)
-    }
-
-    .impl .rests {
-      margin-top: var(--sp-2);
-      font-size: var(--fs-xs);
-      color: var(--ink-2);
-      font-weight: 700
     }
 
     /* ⑧ EVIDENCE GAPS */
@@ -1454,7 +1552,11 @@
     }
 
     .reflist {
-      column-count: 3;
+      /* filled column by column so the last column ends short, leaving the
+         bottom-right corner free for the AI-conversation PDF button */
+      column-fill: auto;
+      height: 250px;
+      column-count: 4;
       column-gap: var(--gutter);
       font-size: var(--fs-xs);
       line-height: var(--lh-tight)
@@ -1463,7 +1565,7 @@
     .reflist li {
       padding-left: 12px;
       text-indent: -12px;
-      margin-bottom: var(--sp-1);
+      margin-bottom: 3px;
       break-inside: avoid;
       overflow-wrap: anywhere
     }
@@ -1476,7 +1578,7 @@
     .ai-pdf {
       position: absolute;
       right: 56px;
-      bottom: 30px;
+      bottom: 18px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -1484,7 +1586,7 @@
       color: #fff;
       text-decoration: none;
       border-radius: 6px;
-      padding: 12px 18px;
+      padding: 9px 16px;
       font: 700 var(--fs-s)/1 var(--sans);
       letter-spacing: .03em;
       box-shadow: 0 2px 8px rgba(27, 36, 52, .18);
@@ -1595,15 +1697,6 @@
     .chart g[tabindex]:hover rect {
       stroke: var(--ink);
       stroke-width: 1.4
-    }
-
-    .waffle {
-      display: block;
-      flex: none
-    }
-
-    .waffle rect {
-      rx: 1
     }
 
     .chain text {
@@ -1961,11 +2054,11 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="hdr" id="s0" data-step="0" data-title="Whole poster">
-        <div class="hdr-meta"><span>Futures-focused business analysis · Academic poster</span><span>[Kevin Shaji
-            Kulathunkal] · [B00132429] · [Market Dynamics] · lecturer: [Bairbre]</span></div>
+        <div class="hdr-meta"><span>Futures-focused business analysis · Academic poster</span><span>Kevin Shaji Kulathunkal · B00132429 · Market Dynamics · Lecturer: Bairbre</span></div>
         <div class="hdr-left">
           <h1 id="title">Can Facebook <em>Reinvent</em> Itself<br>to Stay Relevant by 2031?</h1>
-          <p class="subtitle" id="subtitle"></p>
+          <div class="sub-row"><p class="subtitle" id="subtitle"></p>
+            <ol class="fpath" id="fpath" aria-label="Futures path"></ol></div>
         </div>
         <div class="hdr-right" id="hdr-right"></div>
         <p class="thesis" id="thesis"></p>
@@ -1973,24 +2066,23 @@
       </header>
 
       <main id="main">
-        <section class="sec" id="s1" data-step="1" data-title="Baseline: where Facebook stands today"
+        <section class="sec" id="s1" data-step="1" data-title="What we know"
           aria-labelledby="h1-1">
           <h2 class="sh" id="h1-1"><span class="num" aria-hidden="true">①</span><span class="sr-only">Section 1:
-            </span>Baseline <span class="sub">Where Facebook stands today</span></h2>
+            </span>What we know <span class="sub">The current situation</span></h2>
           <div id="baseline"></div>
         </section>
 
-        <section class="sec" id="s2" data-step="2" data-title="Three lenses of change" aria-labelledby="h1-2">
+        <section class="sec" id="s2" data-step="2" data-title="What we anticipate" aria-labelledby="h1-2">
           <h2 class="sh" id="h1-2"><span class="num" aria-hidden="true">②</span><span class="sr-only">Section 2:
-            </span>Three lenses of change <span class="sub">Demographics · AI-generated content · Advertising
-              model</span></h2>
+            </span>What we anticipate <span class="sub">Emerging trends: demographics · AI content · advertising</span></h2>
           <div class="lenses" id="lenses"></div>
         </section>
 
-        <section class="sec" id="s3" data-step="3" data-title="The causal chain" aria-labelledby="h1-3">
+        <section class="sec" id="s3" data-step="3" data-title="The challenge" aria-labelledby="h1-3">
           <div class="chain-top">
             <h2 class="sh" id="h1-3"><span class="num" aria-hidden="true">③</span><span class="sr-only">Section 3:
-              </span>The causal chain <span class="sub">How the forces interact</span></h2>
+              </span>The challenge <span class="sub">Threat or opportunity? How the forces interact</span></h2>
             <div class="strength-legend" id="strength-legend"></div>
           </div>
           <div id="chain"></div>
@@ -1998,33 +2090,31 @@
 
         <section class="sec" id="s4" data-step="4" data-title="Trends to 2031" aria-labelledby="h1-4">
           <h2 class="sh" id="h1-4"><span class="num" aria-hidden="true">④</span><span class="sr-only">Section 4:
-            </span>Trends to 2031</h2>
+            </span>Trends to 2031 <span class="sub">Drivers of change (T · S · E · P) · ▲ accelerates · ▼ slows</span></h2>
           <div id="trends"></div>
         </section>
 
-        <section class="sec" id="s5" data-step="5" data-title="2031 scenarios" aria-labelledby="h1-5">
+        <section class="sec" id="s5" data-step="5" data-title="What we envisage: Facebook in 2031" aria-labelledby="h1-5">
           <h2 class="sh" id="h1-5"><span class="num" aria-hidden="true">⑤</span><span class="sr-only">Section 5:
-            </span>2031 scenarios <span class="ptag">PROJECTION</span><span class="sub">Intuitive-logics method (Wright
-              et al., 2013)</span></h2>
+            </span>What we envisage: Facebook in 2031 <span class="ptag">PROJECTION</span><span class="sub">Three plausible futures</span></h2>
           <div class="scn-wrap" id="scenarios"></div>
         </section>
 
-        <section class="sec" id="s6" data-step="6" data-title="Who wins, who loses" aria-labelledby="h1-6">
-          <h2 class="sh" id="h1-6"><span class="num" aria-hidden="true">⑥</span><span class="sr-only">Section 6:
-            </span>Who wins, who loses <span class="sub">Stakeholder analysis</span></h2>
+        <section class="sec" id="s6" data-step="6" data-title="Implications" aria-labelledby="h1-6">
+          <div class="chain-top"><h2 class="sh" id="h1-6"><span class="num" aria-hidden="true">⑥</span><span class="sr-only">Section 6:
+            </span>Implications <span class="sub">Users · creators · brands &amp; advertisers · business model</span></h2><p class="lensline" id="lensline"></p></div>
           <div id="stakeholders"></div>
         </section>
 
-        <section class="sec" id="s7" data-step="7" data-title="Strategic implications" aria-labelledby="h1-7">
+        <section class="sec" id="s7" data-step="7" data-title="Strategic implications for Meta" aria-labelledby="h1-7">
           <h2 class="sh" id="h1-7"><span class="num" aria-hidden="true">⑦</span><span class="sr-only">Section 7:
-            </span>So what for Meta? <span class="itag">AUTHOR'S INTERPRETATION</span><span class="sub">derived from
-              evidence above</span></h2>
+            </span>Strategic implications for Meta <span class="itag">AUTHOR'S INTERPRETATION</span></h2>
           <div class="impls" id="implications"></div>
         </section>
 
-        <section class="sec" id="s8" data-step="8" data-title="Uncertainty and evidence gaps" aria-labelledby="h1-8">
+        <section class="sec" id="s8" data-step="8" data-title="Uncertainty &amp; evidence gaps" aria-labelledby="h1-8">
           <h2 class="sh" id="h1-8"><span class="num" aria-hidden="true">⑧</span><span class="sr-only">Section 8:
-            </span>What we don't know yet</h2>
+            </span>Uncertainty &amp; evidence gaps</h2>
           <ul class="gaps" id="gaps"></ul>
         </section>
       </main>
@@ -2033,9 +2123,8 @@
       <footer class="refs" id="refs" aria-labelledby="refs-h">
         <div class="refs-h">
           <h2 id="refs-h">References (APA 7)</h2>
-          <span class="note"><span class="t1" aria-hidden="true">◆</span> Tier 1 sources are journals graded 3, 4 or 4*
-            in the AJG 2024 (Chartered ABS).</span>
-          <span class="ph">[Kevin Shaji Kulathunkal] · [B00132429] · [Market Dynamics] · Data as of December 2026</span>
+          <span class="note"><span class="t1" aria-hidden="true">◆</span> Tier 1: journals graded 3, 4 or 4* in the AJG 2024 (Chartered ABS).</span>
+          <span class="ph">Kevin Shaji Kulathunkal · B00132429 · Market Dynamics · Lecturer: Bairbre · Data as of December 2026</span>
         </div>
         <ol class="reflist" id="reflist"></ol>
       </footer>
@@ -2070,95 +2159,103 @@
        ========================================================================== */
     const DATA = {
       meta: {
-        subtitle: "Evidence on demographics, AI-generated content and advertising — Ireland, US, global",
-        thesis: "Facebook, within Meta's Family of Apps, remains commercially powerful yet has a measurable relevance gap among 13–24s. Evidence best supports “Profitable but ageing” — not collapse and not full reinvention.",
-        context: { text: "Social media's future will be shaped by interacting tech, social & economic forces", cite: "Appel et al., 2020" },
+        subtitle: "Demographics · AI content · advertising · Ireland, US, global",
+        thesis: "Facebook remains commercially powerful but has a clear relevance gap among 13–24s.",
+        answer: "Can Facebook reinvent itself? Partly: it is reinventing its feed (AI video), not its audience.",
+        context: { text: "Tech, social, economic and political forces will shape social media's future", cite: "Appel et al., 2020" },
+        futuresPath: [
+          { w: "Know", s: "①" },
+          { w: "Anticipate", s: "② ③ ④" },
+          { w: "Envisage", s: "⑤" },
+          { w: "Implications", s: "⑥ ⑦ ⑧" }
+        ],
         asOf: "December 2026"
       },
       baseline: [
-        { value: "3.64bn", label: "FoA daily active people (Sep 2026)", cite: "Meta Platforms, 2026b" },
-        { value: "US$63.1bn", label: "FoA ad revenue, Q3 2026", delta: "+26% YoY", cite: "Meta Platforms, 2026b" },
-        { value: "US$196.2bn", label: "FoA ad revenue, FY2025", delta: "+22%", cite: "Meta Platforms, 2026a" },
-        { value: "+10% / +14%", label: "FoA impressions / avg. price per ad, Q3 2026", cite: "Meta Platforms, 2026b" },
+        { value: "3.64bn", label: "FoA daily active people, Sep", cite: "Meta Platforms, 2026b" },
+        { value: "US$63.1bn", label: "FoA ad revenue, Q3 2026", delta: "+26% year on year", cite: "Meta Platforms, 2026b" },
+        { value: "US$196.2bn", label: "FoA ad revenue, 2025", delta: "+22%", cite: "Meta Platforms, 2026a" },
+        { value: "+10% / +14%", label: "FoA impressions / ad price, Q3", cite: "Meta Platforms, 2026b" },
         {
-          value: "2.55m", label: "Ireland Facebook ad reach (60.8%)", delta: "−1.9% (−50,000) YoY", cite: "Kemp, 2026",
+          value: "2.55m", label: "Irish ad reach (60.8% of adults)", delta: "−1.9% year on year", cite: "Kemp, 2026",
           note: "Ad reach is not an active-user count; negative changes may reflect source corrections."
         },
-        { value: "33%", label: "Weekly Facebook news, Ireland (top)", cite: "Reuters Institute for the Study of Journalism [RISJ], 2026" },
+        { value: "33%", label: "Irish weekly news use (top)", cite: "Reuters Institute for the Study of Journalism [RISJ], 2026" },
         { value: "71%", label: "US adults who use Facebook", cite: "Gottfried & Park, 2025", chartOnly: true }
       ],
       baselineCaveats: [
-        "Meta reports Family-of-Apps metrics only; Facebook-only users & revenue are undisclosed, so Facebook's trajectory is inferred (Meta Platforms, 2026a). Ad reach ≠ active users; declines may reflect source corrections (Kemp, 2026)."
+        "Meta reports Family-of-Apps (FoA) figures only; Facebook's own trend is inferred (Meta Platforms, 2026a)."
       ],
       demographics: {
         teenFunnel: {
           use: 31, daily: 20, almostConstantly: 3, n: 1458, ages: "13–17", cite: "Pew Research Center, 2025",
-          note: "YouTube & TikTok dominate near-constant teen use"
+          note: "YouTube & TikTok lead near-constant teen use"
         },
         generationalGap: [
-          { group: "US teens (13–17)", short: "US teens (13–17)", pct: 31, cite: "Pew Research Center, 2025" },
+          { group: "US teens (13–17)", short: "US teens", pct: 31, cite: "Pew Research Center, 2025" },
           { group: "All US adults", short: "All US adults", pct: 71, cite: "Gottfried & Park, 2025" },
           { group: "US adults 30–49 (peak)", short: "US 30–49 (peak)", pct: 80, cite: "Gottfried & Park, 2025" }
         ],
         adultSurvey: { n: 5022, fieldwork: "Feb–Jun 2025", note: "Used by a majority of every US adult age group" },
-        insight: "Not a platform only for older people — becoming one for the middle-aged and older.",
-        newsByAge: { text: "Global Facebook news growth came from 45+; none significant in 18–24s", cite: "RISJ, 2026" },
-        metaAdmits: { text: "Meta notes younger users use substitutes, naming TikTok", cite: "Meta Platforms, 2026a" },
+        insight: "Becoming a platform for the middle-aged and older.",
+        newsByAge: { text: "News-use growth came from ages 45+, not 18–24s", cite: "RISJ, 2026" },
+        metaAdmits: { text: "Meta names TikTok as a substitute", cite: "Meta Platforms, 2026a" },
         globalNewsUse: { pct: 43, note: "Top news platform globally; RISJ links part of the rebound to Meta's 2025 decision to show more news", cite: "RISJ, 2026" }
       },
       aiContent: {
         engagement: [
-          "Reels time spent at all-time highs (double-digit YoY, global & US)",
-          "Generative retrieval: +1% Reels watch time"
+          "Reels time at record highs",
+          "New AI ranking: +1% Reels watch time"
         ],
         engagementCite: "Meta Platforms, 2026b",
         trust: {
-          kirkGivi: "Disclosed AI authorship of emotional ads cuts word of mouth & loyalty via lower authenticity & moral disgust; weaker for factual/AI-edited.",
-          kirkGiviCite: "Kirk & Givi, 2025; 7 experiments",
-          labelGap: { supportLabels: 85, seenLabel: 34, note: "Watermarks easily stripped", cite: "Ofcom, 2025", geo: "UK adults" },
+          kirkGivi: "Disclosed AI authorship of emotional ads cuts loyalty.",
+          kirkGiviCite: "Kirk & Givi, 2025",
+          labelGap: { supportLabels: 85, seenLabel: 34, note: "Watermarks are easily stripped", cite: "Ofcom, 2025", geo: "UK adults" },
           detection: { confident: 44, note: "Confidence does not necessarily translate into ability", cite: "Ofcom, 2026", geo: "UK adults" },
           fakeNewsConcern: { pct: 62, change: "+4 pts", note: ">5-pt jumps in 11 markets; only Brazil fell", cite: "RISJ, 2026" },
           trustInNews: { pct: 37, note: "Fell in 29 of 48 markets; correlational and multi-causal", cite: "RISJ, 2026" }
         },
-        limitation: "Experiments tested marketing messages, not Facebook feeds; labelling data are UK, not Irish."
+        limitation: "Lab tests used ads, not feeds; UK label data."
       },
       advertising: {
-        capexQ3_2026: { value: "US$34.9bn", label: "Q3 2026 capex (FoA/Meta); FCF negative", cite: "Meta Platforms, 2026b" },
-        genAIAdvertisers: { value: "≈10m", label: "advertisers used FoA gen-AI tools, Q3 2026", cite: "Meta Platforms, 2026b" },
-        conversionsLift: { value: "≈+2%", label: "Feed conversions via gen. retrieval (targeted)", cite: "Meta Platforms, 2026b" },
+        capexQ3_2026: { value: "US$34.9bn", label: "Q3 2026 capital spending; free cash flow negative", cite: "Meta Platforms, 2026b" },
+        genAIAdvertisers: { value: "≈10m", label: "advertisers used FoA gen-AI ad tools", cite: "Meta Platforms, 2026b" },
+        conversionsLift: { value: "≈+2%", label: "Feed conversions from new AI ranking", cite: "Meta Platforms, 2026b" },
         partnershipAds: { value: ">97% YoY", label: "Partnership Ads; >US$15bn run-rate", cite: "Meta Platforms, 2026b" },
-        litigationCharge: { value: "US$9.9bn", label: "Q3 2026 youth-litigation charge", cite: "Meta Platforms, 2026b" },
-        gdpr: { vendorUse: -15, concentration: 17, cite: "Johnson et al., 2023" },
+        litigationCharge: {
+          value: "US$9.9bn", label: "Q3 2026 charge for a youth-safety settlement with 52 US state attorneys general, worth up to ≈US$18.59bn",
+          cite: "Meta Platforms, 2026b, 2026c"
+        },
+        gdpr: { text: "After the GDPR, EU web-vendor use fell 15%; concentration rose 17%", cite: "Johnson et al., 2023" },
         headwinds: [
           { icon: "signal", text: "Apple iOS changes cut targeting & measurement", cite: "Meta Platforms, 2026a" },
-          { icon: "scales", text: "EU ‘less personalised ads’ option is less effective", cite: "Meta Platforms, 2026a" },
-          { icon: "shield", text: "Brand safety disclosed as a marketer-spend risk", cite: "Meta Platforms, 2026a" },
-          { icon: "link", text: "Offsite tracking materially affects ad effectiveness", cite: "Wernerfelt et al., 2025" },
-          { icon: "scales", text: "Ireland: Coimisiún na Meán sets online safety codes", cite: "Online Safety and Media Regulation Act 2022, s. 45" }
+          { icon: "scales", text: "EU ‘less personalised ads’ option performs worse", cite: "Meta Platforms, 2026a" },
+          { icon: "shield", text: "Irish online safety codes", cite: "Online Safety and Media Regulation Act 2022, s. 45" }
         ],
-        insight: "So far, AI-driven performance appears to more than offset data-signal loss."
+        insight: "So far, AI gains outweigh lost data signals."
       },
       causalChain: [
         {
           from: "More AI recommendation", to: "More AI content", strength: "Partly supported",
-          why: "Rec AI & gen-AI tools expanding; synthetic feed share unmeasured", cite: "Meta Platforms, 2026b"
+          why: "AI tools are growing; AI share of feeds is unmeasured", cite: "Meta Platforms, 2026b"
         },
         {
           from: "More AI content", to: "Authenticity concerns", strength: "Supported",
-          why: "Experimental authenticity penalty; fake-news concern 62% (+4 pts)", cite: "Kirk & Givi, 2025; RISJ, 2026"
+          why: "Lab authenticity penalty; fake-news concern 62%", cite: "Kirk & Givi, 2025; RISJ, 2026"
         },
         {
           from: "Authenticity concerns", to: "Declining trust", strength: "Weak",
-          why: "News trust 37%, correlational & multi-causal", cite: "RISJ, 2026"
+          why: "News trust 37%, but the causes are mixed", cite: "RISJ, 2026"
         },
         {
           from: "Declining trust", to: "Advertiser brand-safety concern", strength: "No verified evidence",
-          why: "Risk factor only. WEAKEST LINK", cite: "Meta Platforms, 2026a",
-          counter: "FoA ad revenue +26% YoY — no withdrawal", counterCite: "Meta Platforms, 2026b"
+          why: "Listed as a risk only: the weakest link", cite: "Meta Platforms, 2026a",
+          counter: "FoA ad revenue +26%", counterCite: "Meta Platforms, 2026b"
         },
         {
           from: "Advertiser brand-safety concern", to: "Higher moderation & compliance spend", strength: "Supported (other)",
-          why: "‘Platform integrity’ & US$9.9bn youth litigation", cite: "Meta Platforms, 2026a, 2026b"
+          why: "US$9.9bn charge: 52-state youth settlement", cite: "Meta Platforms, 2026a, 2026c"
         }
       ],
       chainNodes: [
@@ -2169,132 +2266,118 @@
         { label: "Advertiser brand safety", icon: "coin" },
         { label: "Moderation & compliance spend", icon: "shield" }
       ],
-      chainVerdict: "The chain runs from both ends but breaks in the middle.",
-      chainSub: "Compliance spend is rising — driven by youth litigation (US$9.9bn) and regulation, not an advertiser revolt.",
+      chainVerdict: "The chain breaks in the middle.",
+      chainSub: "Compliance costs come from youth-safety litigation and regulation, not an advertiser revolt.",
       trends: [
         {
           trend: "Demographic change", tags: ["S"],
-          evidence: "US teens 31% (3% constant); 30–49 peak 80%; Irish reach −1.9% (2.55m); news growth 45+",
-          cite: "Pew Research Center, 2025; Gottfried & Park, 2025; Kemp, 2026; RISJ, 2026",
-          projection: "Ireland & US skew older (30–49 → 35–54); teen use stays low",
-          impact: "Stable adult revenue; weaker renewal; IG/WhatsApp reliance",
-          accelerate: "TikTok/YouTube", accTag: "S", slow: "Groups/Marketplace/AI", slowTag: "T", redirect: "Under-18 rules", redTag: "P"
+          evidence: "US teens 31%, adults 30–49 peak at 80%; Irish reach −1.9%",
+          cite: "Pew Research Center, 2025; Gottfried & Park, 2025; Kemp, 2026",
+          projection: "Audience skews older: today's 30–49 core becomes 35–54; teen use stays low",
+          up: "TikTok & YouTube video", down: "Groups, Marketplace, Meta AI"
         },
         {
           trend: "AI-generated content", tags: ["T", "S"],
-          evidence: "≈10m advertisers used gen-AI tools (Q3 2026); deepfake risk; fake-news concern 62%",
-          cite: "Meta Platforms, 2026a, 2026b; RISJ, 2026",
-          projection: "Many ads & some posts AI-assisted; labelling imperfect",
-          impact: "Lower cost; authenticity penalty on emotional AI",
-          accelerate: "Cheaper models", accTag: "T", slow: "Labelling rules", slowTag: "P", redirect: "Provenance; detection", redTag: "T"
+          evidence: "≈10m advertisers use gen-AI ad tools; fake-news concern 62%",
+          cite: "Meta Platforms, 2026b; RISJ, 2026",
+          projection: "A large share of ads AI-assisted; labels standard but imperfect",
+          up: "Cheaper AI models", down: "Labelling rules"
         },
         {
           trend: "AI personalisation", tags: ["T", "E"],
-          evidence: "Generative retrieval lifted Reels watch time; Reels time spent at all-time highs",
+          evidence: "New AI ranking lifted Reels watch time; Reels time at record highs",
           cite: "Meta Platforms, 2026b",
-          projection: "Feed mostly recommended; agentic assistants (Muse) mainstream",
-          impact: "Ad & engagement lift; drift toward TikTok-like feed",
-          accelerate: "Compute (US$34.9bn)", accTag: "E", slow: "Youth/algo scrutiny", slowTag: "P", redirect: "Friends-only (unverified)", redTag: "S"
+          projection: "Feed mostly recommended, not from friends; AI assistants like Muse common",
+          up: "Compute (US$34.9bn in Q3)", down: "Recommender scrutiny"
         },
         {
           trend: "Privacy & regulation", tags: ["P", "E"],
-          evidence: "iOS limits; EU less-personalised ads; GDPR vendors −15%, concentration +17%; OSMR Act",
-          cite: "Meta Platforms, 2026a; Johnson et al., 2023",
-          projection: "Stricter EU/Irish consent, age & AI rules; first-party data",
-          impact: "Higher compliance; AI offsets targeting; big platforms gain",
-          accelerate: "DMA/DSA, OSMR, US$9.9bn", accTag: "P", slow: "Appeals", slowTag: "P", redirect: "Privacy ad tech", redTag: "T"
+          evidence: "iOS and EU ad limits; US$9.9bn charge in 52-state youth settlement",
+          cite: "Meta Platforms, 2026a, 2026c",
+          projection: "Stricter EU and Irish consent, age and AI rules; more first-party data",
+          up: "EU digital rules; litigation", down: "Appeals; privacy ad tech"
         }
       ],
       scenarios: [
         {
           id: "optimistic", cls: "opt", kind: "Optimistic", icon: "check", name: "The trusted utility", plausibility: "Medium–Low", gauge: 2,
-          evidence: ["Majority use across all US adult ages (Gottfried & Park, 2025)",
-            "Top news platform: 43% global, 33% Ireland (RISJ, 2026)",
-            "Smaller AI penalty for factual/edited (Kirk & Givi, 2025)"],
-          triggers: ["Provenance labels", "Under-25 utility adoption (Groups, Marketplace, Meta AI/Muse)", "Regulatory settlement"],
-          signals: ["Irish reach stabilises/grows (DataReportal)", "Teen daily use > 20% (Pew)", "Social-news trust rises (RISJ)"],
-          why: "No verified evidence yet of young people returning"
+          vision: "A ‘verified-human’ local utility. Groups, Marketplace and Meta AI give under-25s a practical reason to return, and provenance labels make it the feed people trust. Money comes from ads plus commerce, with a premium for trusted placements.",
+          evidence: ["Majority use in all US adult ages (Gottfried & Park, 2025)",
+            "Top news platform, 43% (RISJ, 2026)"],
+          triggers: ["Provenance labels", "Under-25s adopt utility features"]
         },
         {
           id: "middle", cls: "mid", kind: "Middle-ground", icon: "hourglass", name: "Profitable but ageing", plausibility: "High", gauge: 4, verdict: true,
-          evidence: ["FoA ad revenue +22% (2025), +26% (Q3 2026) (Meta Platforms, 2026a, 2026b)",
-            "US teen use 31% (Pew Research Center, 2025); Irish reach −1.9% (Kemp, 2026)",
-            "Global news growth 45+ only (RISJ, 2026)"],
-          triggers: ["AI ad gains offset signal loss", "No brand-safety shock", "Youth substitutes persist"],
-          signals: ["FoA grows while FB reach drifts down", "Disclosures stress IG/WhatsApp", "Rising age skew (DataReportal/Pew)"],
-          why: "Only scenario consistent with financial and demographic evidence"
+          vision: "The noticeboard of the middle-aged: today's 30–49 core is now 35–54. The feed is mostly AI-recommended video and AI-made ads; teens reach Meta via Instagram and WhatsApp. Revenue still grows from automated AI ads aimed at high-spending adults.",
+          evidence: ["FoA ad revenue +26% in Q3 2026 (Meta Platforms, 2026b)",
+            "US teen use 31% (Pew Research Center, 2025)"],
+          triggers: ["AI ad gains offset signal loss", "No brand-safety shock"]
         },
         {
           id: "pessimistic", cls: "pes", kind: "Pessimistic", icon: "warn", name: "The synthetic feed", plausibility: "Low–Medium", gauge: 2,
-          evidence: ["Fake-news concern 62%, news trust 37% (RISJ, 2026)",
-            "Low AI detection (Ofcom, 2026); stripped watermarks (Ofcom, 2025)",
-            "Deepfake & brand-safety risks disclosed (Meta Platforms, 2026a)"],
-          triggers: ["Synthetic-content scandal", "Advertiser boycott", "Heavy EU/Irish recommender/targeting penalties"],
-          signals: ["Falling price per ad", "Brand-safety pauses", "AI content probes", "Sharp Irish reach drops"],
-          why: "Depends on advertiser withdrawal — no verified evidence"
+          vision: "A feed where users cannot tell what is real. Cheap AI content floods Reels; a scandal triggers brand-safety pauses and EU/Irish limits on recommender systems. Price per ad falls, and Meta shifts weight to WhatsApp and AI assistants.",
+          evidence: ["Fake-news concern 62%; news trust 37% (RISJ, 2026)",
+            "Weak AI detection (Ofcom, 2026)"],
+          triggers: ["Synthetic-content scandal", "Advertiser boycott"]
         }
       ],
-      wildcard: { name: "‘Engaging but untrusted’", text: "AI-video pivot wins youth while trust erodes; noted, not developed (author's framing)." },
+      wildcard: { name: "‘Engaging but untrusted’", text: "AI video wins youth; trust erodes." },
       signposts: [
         { text: "Teen daily use > 20% (Pew)", s: "opt" },
-        { text: "Irish reach stabilises/grows", s: "opt" },
-        { text: "FoA grows, FB drifts down", s: "mid" },
+        { text: "FoA up, Facebook reach down", s: "mid" },
         { text: "Falling price per ad", s: "pes" },
-        { text: "Social-news trust rises", s: "opt" },
-        { text: "Rising age skew (Pew)", s: "mid" },
-        { text: "Brand-safety ad pauses", s: "pes" },
-        { text: "Sharp Irish reach drops", s: "pes" }
+        { text: "Irish reach stabilises", s: "opt" },
+        { text: "Rising age skew", s: "mid" },
+        { text: "Brand-safety ad pauses", s: "pes" }
       ],
-      scenarioVerdict: "Evidence best supports ‘Profitable but ageing’: the only scenario consistent with today's financial & demographic data. The pessimistic case rests on advertiser withdrawal — unverified.",
+      scenarioVerdict: "Only ‘Profitable but ageing’ fits both financial and demographic data; collapse needs an unverified advertiser exit.",
       stakeholders: [
         {
-          who: "Older users (35+)", icon: "person", affected: "Core: US peak 30–49; 45+ news growth", affectedCite: "Gottfried & Park, 2025; RISJ, 2026",
-          opportunity: "Utility features & AI assistance", risk: "Undetected synthetic content (Ofcom, 2026)", net: "Mixed", dir: "flat"
+          who: "Older users (35+)", icon: "person", affected: "Core; use peaks at 30–49", affectedCite: "Gottfried & Park, 2025",
+          opportunity: "Utility features, AI help", risk: "Undetected synthetic content (Ofcom, 2026)", net: "Mixed", dir: "flat"
         },
         {
-          who: "Younger users (13–24)", icon: "person", affected: "Weak link: 31% US teens; 3% constant", affectedCite: "Pew Research Center, 2025",
-          opportunity: "Irish/EU protections (Online Safety and Media Regulation Act 2022)", risk: "AI-video feeds — design behind youth litigation (Meta Platforms, 2026b)", net: "Exposed", dir: "down"
+          who: "Younger users (13–24)", icon: "person", affected: "Weak: 31% of US teens", affectedCite: "Pew Research Center, 2025",
+          opportunity: "Stronger protections (Online Safety and Media Regulation Act 2022)", risk: "AI-video feeds, the design behind the 52-state settlement (Meta Platforms, 2026b, 2026c)", net: "Exposed", dir: "down"
         },
         {
-          who: "Creators", icon: "spark", affected: "Branded-content monetisation", affectedCite: "",
-          opportunity: "Partnership Ads >97% YoY, >US$15bn run-rate (Meta Platforms, 2026b)", risk: "Cheap AI competition & authenticity penalty (Kirk & Givi, 2025)", net: "Mixed", dir: "flat"
+          who: "Creators", icon: "spark", affected: "Branded-content income", affectedCite: "",
+          opportunity: "Partnership Ads >97% up (Meta Platforms, 2026b)", risk: "Cheap AI rivals; authenticity penalty (Kirk & Givi, 2025)", net: "Mixed", dir: "flat"
         },
         {
           who: "Brands & advertisers", icon: "coin", affected: "Reach to high-value adults", affectedCite: "",
-          opportunity: "AI-driven conversion gains (Meta Platforms, 2026b)", risk: "Weaker measurement (Wernerfelt et al., 2025); concentration (Johnson et al., 2023)", net: "Gains (near term)", dir: "up"
+          opportunity: "AI conversion gains (Meta Platforms, 2026b)", risk: "Weaker measurement (Wernerfelt et al., 2025); concentration (Johnson et al., 2023)", net: "Gains (near term)", dir: "up"
         },
         {
-          who: "Meta's business model", icon: "scales", affected: "Two-sided platform; ad-funded", affectedCite: "Meta Platforms, 2026a",
-          opportunity: "Network effects + AI monetisation (Rietveld & Schilling, 2021)", risk: "Ad dependency; compliance & litigation (Meta Platforms, 2026a, 2026b)", net: "Gains now / exposed long term", dir: "split"
+          who: "Meta's business model", icon: "scales", affected: "Ad-funded two-sided platform", affectedCite: "Meta Platforms, 2026a",
+          opportunity: "Network effects plus AI ads (Rietveld & Schilling, 2021)", risk: "Ad dependency; litigation costs (Meta Platforms, 2026a, 2026c)", net: "Gains now / exposed later", dir: "split"
         }
       ],
-      stakeholderLens: "Lens: stakeholder theory — multiple legitimate interests (Donaldson & Preston, 1995); platform competition — network effects (Rietveld & Schilling, 2021).",
-      centralTension: "Short-term monetisation of older audiences vs long-term network renewal. Without younger cohorts, Facebook-specific network effects weaken even while FoA revenue grows.",
+      stakeholderLens: "Lenses: stakeholder theory (Donaldson & Preston, 1995); platform network effects (Rietveld & Schilling, 2021).",
+      centralTension: "Earning from older users now vs renewing the network as young users drift away.",
       implications: [
         {
-          title: "Make provenance a product feature", rests: "② B label gap · ③ trust links",
-          body: "Authenticity penalties shrink for factual/AI-edited content (Kirk & Givi, 2025); 85% back labels vs 34% seen (Ofcom, 2025). Visible provenance protects trust."
+          title: "Provenance as a feature",
+          body: "85% back AI labels; 34% have seen one (Ofcom, 2025). Penalties shrink for factual content (Kirk & Givi, 2025)."
         },
         {
-          title: "Compete on utility, not attention", rests: "② A teen funnel · ⑤ optimistic",
-          body: "Teen attachment is weak (Pew Research Center, 2025) and attention video brings litigation risk (Meta Platforms, 2026b). Groups, Marketplace & Meta AI are safer."
+          title: "Utility, not attention",
+          body: "Teens are weakly attached (Pew Research Center, 2025); attention video brings litigation (Meta Platforms, 2026c)."
         },
         {
-          title: "Hedge the ad model on signal loss", rests: "① baseline · ② C ads · ⑤ signposts",
-          body: "AI lifts offset signal loss (Meta Platforms, 2026b; Johnson et al., 2023), yet Q3 2026 capex was US$34.9bn (negative FCF). Watch price per ad & Irish reach."
+          title: "Hedge the ad model",
+          body: "AI offsets signal loss so far (Meta Platforms, 2026b), but spending is heavy. Watch price per ad."
         }
       ],
       gaps: [
-        { gap: "Facebook-only users & revenue", source: "Meta segment notes; EU DSA counts" },
-        { gap: "Irish engagement by age", source: "CSO, Coimisiún na Meán, GWI/Ipsos" },
-        { gap: "Why 13–24s prefer rivals", source: "Uses-and-gratifications (AJG journals)" },
-        { gap: "AI content share in feeds", source: "DSA audits; Meta transparency reports" },
-        { gap: "Irish ad spend & brand safety", source: "IAB Ireland adspend study; WARC" },
-        { gap: "Irish DPC targeting effects", source: "DPC annual report & decisions" }
+        { gap: "Facebook-only users & revenue", source: "Meta segment notes; Digital Services Act data" },
+        { gap: "Irish engagement by age", source: "CSO; Coimisiún na Meán" },
+        { gap: "Why 13–24s prefer rivals", source: "Uses-and-gratifications studies" },
+        { gap: "AI content share in feeds", source: "EU audits; Meta transparency reports" }
       ],
       methodNotes: [
-        "Plausible futures around critical uncertainties, not forecasts — triggers & signals, not probabilities (Wright et al., 2013).",
-        "Axes: author's framing of the two critical uncertainties from ③."
+        "Plausible futures, not forecasts (Wright et al., 2013).",
+        "Axes: author's framing."
       ],
       references: [
         { tier1: true, apa: "Appel, G., Grewal, L., Hadi, R., & Stephen, A. T. (2020). The future of social media in marketing. <i>Journal of the Academy of Marketing Science, 48</i>(1), 79–95. https://doi.org/10.1007/s11747-019-00695-1" },
@@ -2305,6 +2388,7 @@
         { tier1: true, apa: "Kirk, C. P., & Givi, J. (2025). The AI-authorship effect: Understanding authenticity, moral disgust, and consumer responses to AI-generated marketing communications. <i>Journal of Business Research, 186</i>, Article 114984. https://doi.org/10.1016/j.jbusres.2024.114984" },
         { tier1: false, apa: "Meta Platforms, Inc. (2026a). <i>Form 10-K for the fiscal year ended December 31, 2025</i>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm" },
         { tier1: false, apa: "Meta Platforms, Inc. (2026b). <i>Third quarter 2026 results conference call</i> [Transcript]. https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf" },
+        { tier1: false, apa: "Meta Platforms, Inc. (2026c, October 21). <i>Meta reports third quarter 2026 results</i> [Press release]. https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx" },
         { tier1: false, apa: "Ofcom. (2025). <i>How can tech firms help users spot deepfakes?</i> https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/how-can-tech-firms-help-users-spot-deepfakes" },
         { tier1: false, apa: "Ofcom. (2026). <i>Adults' media use and attitudes 2026 report</i>. https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/media-literacy-research/adults/adults-media-use-and-attitudes-2026/adults-media-use-and-attitudes-2026-report.pdf" },
         { tier1: false, apa: "<i>Online Safety and Media Regulation Act 2022</i>. (2022). https://www.irishstatutebook.ie/eli/2022/act/41/enacted/en/html" },
@@ -2317,15 +2401,15 @@
     };
 
     const NOTES = {
-      0: ["Question: can Facebook reinvent itself to stay relevant by 2031?", "Thesis: commercially powerful, yet a measurable relevance gap among 13–24-year-olds.", "Verdict up front: ‘Profitable but ageing’ — plausibility HIGH."],
-      1: ["Commercial scale: 3.64bn FoA daily active people; Q3 2026 FoA ad revenue US$63.1bn (+26% YoY).", "Structural caveat: Meta reports Family-level metrics only — Facebook-only users & revenue are undisclosed.", "Ireland: 2.55m ad reach (−1.9% YoY), 33% weekly news use — ad reach ≠ active users."],
-      2: ["Demographics: US teens drop 31% → 20% daily → 3% almost constantly, vs 80% peak for adults 30–49.", "AI content: 85% back labels vs 34% seen; 44% confident spotting AI (waffle) yet confidence ≠ ability; Reels up while disclosed AI hurts emotional authenticity.", "Advertising: US$34.9bn Q3 capex, ≈10m gen-AI advertisers; GDPR cut vendor use 15% & raised concentration 17%, yet AI offsets signal loss so far."],
-      3: ["Read left to right; arrow weight shows evidence strength.", "Breaks in the middle: no verified evidence of advertiser withdrawal while FoA ad revenue grew +26% YoY.", "Compliance spend is rising for other reasons: US$9.9bn youth-litigation charge and regulation."],
-      4: ["Solid left rule = evidence now; dashed italic box = projection to 2031 + impact.", "Drivers tagged T/S/E/P show what accelerates, slows or redirects each trend."],
-      5: ["Intuitive-logics 2×2: Trust in the feed × Youth network renewal; 2026 evidence sits in Middle-ground.", "‘Profitable but ageing’ is the only scenario consistent with both financial and demographic data.", "Signposts strip tracks monitorable indicators without inventing dates."],
-      6: ["Stakeholder theory + platform competition network effects.", "5-row matrix: younger users most exposed; brands gain near term; Meta gains now but faces long-term renewal risk.", "Central tension: short-term monetisation of older audiences vs long-term network renewal."],
-      7: ["Three evidence-linked implications: provenance as product feature, youth utility over attention, hedge against signal loss."],
-      8: ["Honest about what we don't know: no Facebook-only breakdown, no Irish engagement by age, no verified feed AI share — each paired with a closing source."]
+      0: ["Question: can Facebook reinvent itself to stay relevant by 2031?", "Short answer: partly. It is reinventing its feed (AI video), not its audience.", "Read the poster left to right along the futures path: know → anticipate → envisage → implications."],
+      1: ["What we know: 3.64bn FoA daily active people; Q3 2026 FoA ad revenue US$63.1bn (+26% year on year).", "Caveat: Meta reports Family-of-Apps figures only, so Facebook-only users and revenue are inferred.", "Ireland: 2.55m ad reach (−1.9% year on year) and the top news platform at 33% weekly. Ad reach is not active users."],
+      2: ["What we anticipate, through three lenses.", "Demographics: US teens 31% → 20% daily → 3% almost constantly, against an 80% peak among adults aged 30–49.", "AI content: 85% back labels but 34% have seen one; 44% feel confident spotting AI, yet confidence is not ability.", "Advertising: US$34.9bn Q3 capital spending and ≈10m gen-AI advertisers; AI gains outweigh lost data signals so far."],
+      3: ["The challenge: read the chain left to right; arrow weight shows evidence strength.", "It breaks in the middle: no verified advertiser withdrawal while FoA ad revenue grew 26%.", "Compliance costs rise for another reason: a US$9.9bn Q3 charge for a settlement with 52 US state attorneys general worth up to ≈US$18.59bn (Meta Platforms, 2026c)."],
+      4: ["Trends to 2031: solid rule = evidence now; dashed italic box = projection.", "Each trend has one line of drivers: ▲ what accelerates it, ▼ what slows it. T, S, E and P tag the driver type."],
+      5: ["What we envisage: each card opens with a picture of Facebook in 2031 — who uses it, what the feed is like, how it makes money.", "‘Profitable but ageing’ is the verdict: the only scenario consistent with both financial and demographic data.", "Signposts are indicators to watch, not dates."],
+      6: ["Implications by stakeholder, using stakeholder theory and platform network effects.", "Younger users are most exposed; brands gain in the near term; Meta gains now but faces a renewal risk.", "Central tension: earning from older users now vs renewing the network."],
+      7: ["Strategic implications for Meta (author's interpretation): make provenance a product feature, compete on utility rather than attention, and hedge the ad model."],
+      8: ["Uncertainty and evidence gaps: no Facebook-only data, no Irish engagement by age, no evidence on why 13–24s prefer rivals, and no measure of AI content in feeds. Each gap names a source that could close it."]
     };
 
     /* ==========================================================================
@@ -2388,15 +2472,15 @@
     /* ==========================================================================
        CHART FUNCTIONS (inline SVG from DATA)
        ========================================================================== */
-    function barChart({ id, title, desc, rows, max = 100, w = 608, labelW = 122, barH = 14, gap = 7, funnel = false, callout = null }) {
+    function barChart({ id, title, desc, rows, max = 100, w = 608, labelW = 150, barH = 16, gap = 7, funnel = false, callout = null }) {
       const plotW = w - labelW - 40, top = 2;
       const x = v => labelW + v / max * plotW;
       const axisY = top + rows.length * (barH + gap) - gap + 4;
-      const h = axisY + 15;
+      const h = axisY + 18;
       let s = `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>` +
         `<defs><linearGradient id="${id}-g" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#3b5998"/><stop offset="100%" stop-color="#607bb2"/></linearGradient></defs>`;
       [0, 25, 50, 75, 100].filter(t => t <= max).forEach(t => {
-        s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${axisY}"/><text class="tick" x="${x(t)}" y="${axisY + 13}" text-anchor="middle">${t}%</text>`;
+        s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${axisY}"/><text class="tick" x="${x(t)}" y="${axisY + 16}" text-anchor="middle">${t}%</text>`;
       });
       if (funnel) rows.forEach((r, i) => {
         if (i === rows.length - 1) return;
@@ -2416,83 +2500,29 @@
         const sx = x(callout.from) + 36, ex = x(callout.to);
         s += `<line class="anno" x1="${sx}" x2="${ex}" y1="${cy}" y2="${cy}" stroke-dasharray="3 2"/>` +
           `<line class="anno" x1="${ex}" x2="${ex}" y1="${cy - 3}" y2="${cy + 3}"/>` +
-          `<rect x="${(sx + ex) / 2 - 28}" y="${cy - 7}" width="56" height="14" fill="var(--bg)"/>` +
-          `<text class="anno-t" x="${(sx + ex) / 2}" y="${cy + 3.5}" text-anchor="middle">${esc(callout.label)}</text>`;
+          `<rect x="${(sx + ex) / 2 - 36}" y="${cy - 9}" width="72" height="18" fill="var(--bg)"/>` +
+          `<text class="anno-t" x="${(sx + ex) / 2}" y="${cy + 4.5}" text-anchor="middle">${esc(callout.label)}</text>`;
       }
       s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="${top - 1}" y2="${axisY}"/></svg>`;
       return s + srTable(title, ["Category", "Value"], rows.map(r => [r.label, r.value + "%"]));
     }
-    const funnel = o => barChart({ ...o, funnel: true });
     const pairedBars = o => barChart(o);
-
-    /* Vertical editorial columns (reference poster style) */
-    function columnChart({ id, title, desc, rows, max = 100, w = 608, h = 92 }) {
-      const padL = 34, padR = 8, padT = 17, padB = 19;
-      const plotW = w - padL - padR, plotH = h - padT - padB;
-      const y = v => padT + plotH - v / max * plotH;
-      const colW = 96, step = plotW / rows.length;
-      let s = `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>` +
-        `<defs><linearGradient id="${id}-vg1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#3b5998"/><stop offset="100%" stop-color="#8b9dc3"/></linearGradient>` +
-        `<linearGradient id="${id}-vg2" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#5a72a2"/><stop offset="100%" stop-color="#dfe3ee"/></linearGradient></defs>`;
-      [0, 50, 100].forEach(t => {
-        s += `<line class="grid" x1="${padL}" x2="${w - padR}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${padL - 4}" y="${y(t) + 3.5}" text-anchor="end">${t}%</text>`;
-      });
-      rows.forEach((r, i) => {
-        const cx = padL + step * (i + 0.5), x0 = cx - colW / 2, topY = y(r.value), bh = y(0) - topY;
-        const fill = i === 0 ? `url(#${id}-vg1)` : `url(#${id}-vg2)`;
-        s += `<g tabindex="0" data-tip="${esc(r.tip)}"><rect x="${x0}" y="${topY}" width="${colW}" height="${bh}" fill="${fill}" stroke="${i === 0 ? "#3b5998" : "#5a72a2"}" stroke-width="0.8"/>` +
-          `<circle cx="${cx}" cy="${topY}" r="2.3" fill="var(--white)" stroke="var(--accent)" stroke-width="1.5"/>` +
-          `<text class="val" x="${cx}" y="${topY - 5}" text-anchor="middle">${r.value}%</text>` +
-          `<text class="lbl" x="${cx}" y="${y(0) + 14}" text-anchor="middle">${esc(r.short)}</text></g>`;
-      });
-      s += `<line class="zero" x1="${padL}" x2="${w - padR}" y1="${y(0)}" y2="${y(0)}"/></svg>`;
-      return s + srTable(title, ["Group", "Use Facebook"], rows.map(r => [r.label, r.value + "%"]));
-    }
-
-    /* 10×10 Waffle grid (homage to reference poster) */
-    function waffle100({ id, value, title, desc, tip }) {
-      const cell = 4.8, gap = 1.2, n = 10, size = n * cell + (n - 1) * gap;
-      let rects = "";
-      for (let i = 0; i < 100; i++) {
-        const col = i % n, row = Math.floor(i / n);
-        rects += `<rect x="${col * (cell + gap)}" y="${row * (cell + gap)}" width="${cell}" height="${cell}" fill="${i < value ? "#3b5998" : "#dfe3ee"}"/>`;
-      }
-      return `<svg class="waffle" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" tabindex="0" data-tip="${esc(tip)}" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>${rects}</svg>` +
-        srTable(title, ["Category", "Share"], [["Confident spotting AI", value + "%"], ["Not confident / other", (100 - value) + "%"]]);
-    }
-
-    /* Diverging bars from zero (GDPR) */
-    function divergingBars({ id, title, desc, rows, max = 20, w = 608 }) {
-      const cx = w / 2, half = w / 2 - 40, x = v => cx + v / max * half, rowH = 30, top = 2;
-      const axisY = top + rows.length * rowH, h = axisY + 15;
-      let s = `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>`;
-      [-20, -10, 0, 10, 20].forEach(t => s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${axisY}"/><text class="tick" x="${x(t)}" y="${axisY + 12.5}" text-anchor="middle">${t > 0 ? "+" : t < 0 ? "−" : ""}${Math.abs(t)}%</text>`);
-      rows.forEach((r, i) => {
-        const y = top + i * rowH + 13, neg = r.value < 0;
-        s += `<g tabindex="0" data-tip="${esc(r.tip)}"><text class="lbl" x="${neg ? cx + 6 : cx - 6}" y="${y - 3}" text-anchor="${neg ? "start" : "end"}">${esc(r.label)}</text>` +
-          `<rect class="${neg ? "bp" : "b1"}" x="${neg ? x(r.value) : cx}" y="${y}" width="${Math.abs(x(r.value) - cx)}" height="12" rx="1"/>` +
-          `<circle cx="${x(r.value)}" cy="${y + 6}" r="2.3" fill="var(--ink)"/>` +
-          `<text class="${neg ? "val-p" : "val"}" x="${neg ? x(r.value) - 6 : x(r.value) + 6}" y="${y + 6}" text-anchor="${neg ? "end" : "start"}" dominant-baseline="central">${r.value > 0 ? "+" : "−"}${Math.abs(r.value)}%</text></g>`;
-      });
-      s += `<line class="zero" x1="${cx}" x2="${cx}" y1="${top}" y2="${axisY}"/></svg>`;
-      return s + srTable(title, ["Measure", "Change"], rows.map(r => [r.label, (r.value > 0 ? "+" : "−") + Math.abs(r.value) + "%"]));
-    }
 
     /* Causal chain diagram */
     function chainDiagram() {
-      const W = 1888, col = W / 12, nw = 236, nh = 40, ny = 48, H = ny + nh + 2;
+      const W = 1888, col = W / 12, nw = 248, nh = 50, ny = 52, H = ny + nh + 2;
       const cx = i => (2 * i + 1) * col;
       let s = `<svg class="chart chain" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="ch-t ch-d"><title id="ch-t">Causal chain from AI recommendation to compliance spend</title>` +
         `<desc id="ch-d">Six linked forces. Evidence is partly supported or supported at both ends, weak in the middle, and there is no verified evidence that declining trust leads to advertiser brand-safety concern. ${esc(DATA.chainVerdict)}</desc>`;
-      const bx1 = cx(2), bx2 = cx(4), by = 40;
+      const bx1 = cx(2), bx2 = cx(4), by = 46;
       s += `<path class="bracket" d="M${bx1} ${by + 3.5} Q${bx1} ${by} ${bx1 + 8} ${by} H${bx2 - 8} Q${bx2} ${by} ${bx2} ${by + 3.5} M${(bx1 + bx2) / 2} ${by} V${by - 3}"/>` +
-        `<text class="bt" x="${(bx1 + bx2) / 2}" y="13" text-anchor="middle">${esc(DATA.chainVerdict)}</text>` +
-        `<text class="bs" x="${(bx1 + bx2) / 2}" y="30" text-anchor="middle">${esc(DATA.chainSub)}</text>`;
+        `<text class="bt" x="${(bx1 + bx2) / 2}" y="18" text-anchor="middle">${esc(DATA.chainVerdict)}</text>` +
+        `<text class="bs" x="${(bx1 + bx2) / 2}" y="37" text-anchor="middle">${esc(DATA.chainSub)}</text>`;
       const lx = cx(5);
       s += `<g class="lit" tabindex="0" data-tip="${esc(`${DATA.advertising.litigationCharge.value} — ${DATA.advertising.litigationCharge.label} (${DATA.advertising.litigationCharge.cite}). Regulation and ‘platform integrity efforts’ also raise spend (Meta Platforms, 2026a).`)}">` +
-        `<rect x="${lx - 104}" y="1" width="208" height="32" rx="3"/><text class="b" x="${lx}" y="14" text-anchor="middle">Other cause: ${esc(DATA.advertising.litigationCharge.value)} youth-</text>` +
-        `<text x="${lx}" y="27" text-anchor="middle">litigation charge + regulation</text>` +
-        `<path d="M${lx} 33 V${ny - 3}" stroke="var(--accent)" stroke-width="1.7" fill="none"/><path class="ahead" d="M${lx - 4} ${ny - 6.5} L${lx} ${ny - 1} L${lx + 4} ${ny - 6.5}z"/></g>`;
+        `<rect x="${lx - 150}" y="1" width="300" height="38" rx="3"/><text class="b" x="${lx}" y="16" text-anchor="middle">Other cause: ${esc(DATA.advertising.litigationCharge.value)} charge, 52-state</text>` +
+        `<text x="${lx}" y="32" text-anchor="middle">youth settlement (to ≈US$18.59bn) + regulation</text>` +
+        `<path d="M${lx} 39 V${ny - 3}" stroke="var(--accent)" stroke-width="1.7" fill="none"/><path class="ahead" d="M${lx - 4} ${ny - 6.5} L${lx} ${ny - 1} L${lx + 4} ${ny - 6.5}z"/></g>`;
       DATA.causalChain.forEach((l, i) => {
         const n = STRENGTH[l.strength], x1 = cx(i) + nw / 2 + 2, x2 = cx(i + 1) - nw / 2 - 2, y = ny + nh / 2;
         const sw = [2, 2, 3.2, 4.6][n];
@@ -2508,11 +2538,11 @@
         }
       });
       DATA.chainNodes.forEach((nd, i) => {
-        const x = cx(i) - nw / 2, lines = wrap(nd.label, 21);
-        const ty = ny + nh / 2 - (lines.length - 1) * 7;
+        const x = cx(i) - nw / 2, lines = wrap(nd.label, 19);
+        const ty = ny + nh / 2 - (lines.length - 1) * 9;
         s += `<g class="node"><rect x="${x}" y="${ny}" width="${nw}" height="${nh}" rx="3"/>` +
-          `<g style="color:var(--accent)">${svgIcon(nd.icon, x + 9, ny + nh / 2 - 9, 18)}</g>` +
-          `<text x="${x + 35}" y="${ty}" dominant-baseline="central">${tspans(lines, x + 35, 14)}</text></g>`;
+          `<g style="color:var(--accent)">${svgIcon(nd.icon, x + 10, ny + nh / 2 - 11, 22)}</g>` +
+          `<text x="${x + 42}" y="${ty}" dominant-baseline="central">${tspans(lines, x + 42, 18)}</text></g>`;
       });
       s += `</svg>`;
       let links = `<div class="links">`;
@@ -2529,27 +2559,27 @@
 
     /* 2×2 critical-uncertainty matrix */
     function matrix2x2() {
-      const W = 268, H = 274, x0 = 24, y0 = 2, S = 240, h = S / 2;
+      const W = 330, H = 336, x0 = 30, y0 = 2, S = 296, h = S / 2;
       const q = (x, y, fill, stroke, sw = 1, dash = "") => `<rect x="${x}" y="${y}" width="${h}" height="${h}" style="fill:${fill};stroke:${stroke};stroke-width:${sw}" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`;
       let s = `<svg class="chart mx" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="mx-t mx-d"><title id="mx-t">2×2 critical-uncertainty matrix: trust in the feed × youth network renewal</title>` +
         `<desc id="mx-d">Trust holds and youth returns: Optimistic, The trusted utility. Trust holds and youth fails: Middle-ground, Profitable but ageing, where current evidence places us in 2026. Trust erodes and youth fails: Pessimistic, The synthetic feed. Trust erodes and youth returns: wildcard, Engaging but untrusted, not developed.</desc>`;
       s += q(x0, y0, "var(--wild-tint)", "var(--wild)", 1, "4 3") + q(x0 + h, y0, "var(--opt-tint)", "var(--opt)", 1.2) +
         q(x0, y0 + h, "var(--pes-tint)", "var(--pes)", 1.2) + q(x0 + h, y0 + h, "var(--mid-tint)", "var(--mid-mark)", 2.3);
       const label = (x, y, color, ic, kind, name) =>
-        `<g style="color:${color}">${svgIcon(ic, x, y, 13)}</g><text class="qk" x="${x + 16}" y="${y + 10}" style="fill:${color}">${kind}</text>` +
-        `<text class="qn" x="${x}" y="${y + 28}">${tspans(wrap(name, 14), x, 14)}</text>`;
+        `<g style="color:${color}">${svgIcon(ic, x, y, 15)}</g><text class="qk" x="${x + 19}" y="${y + 12}" style="fill:${color}">${kind}</text>` +
+        `<text class="qn" x="${x}" y="${y + 34}">${tspans(wrap(name, 14), x, 18)}</text>`;
       s += label(x0 + h + 7, y0 + 7, "var(--opt)", "check", "OPTIMISTIC", "The trusted utility");
       s += label(x0 + 7, y0 + h + 7, "var(--pes)", "warn", "PESSIMISTIC", "The synthetic feed");
       s += label(x0 + h + 7, y0 + h + 7, "var(--mid)", "hourglass", "MIDDLE ★", "Profitable but ageing");
-      s += `<text class="qk" x="${x0 + 7}" y="${y0 + 17}" style="fill:var(--ink-2)">WILDCARD</text>` +
-        `<text class="qn" x="${x0 + 7}" y="${y0 + 35}">${tspans(wrap(DATA.wildcard.name, 13), x0 + 7, 14)}</text>` +
-        `<text class="qd" x="${x0 + 7}" y="${y0 + 62}">${tspans(wrap(DATA.wildcard.text, 20), x0 + 7, 12)}</text>`;
-      const px = x0 + h + 12, py = y0 + h + 90;
-      s += `<g style="color:var(--accent)">${svgIcon("pin", px - 6, py - 15, 15)}</g>` +
-        `<text class="here" x="${px + 11}" y="${py - 5}">WE ARE HERE</text><text class="here-s" x="${px + 11}" y="${py + 8}">(2026 evidence)</text>`;
-      const ay = y0 + S + 16;
+      s += `<text class="qk" x="${x0 + 7}" y="${y0 + 20}" style="fill:var(--ink-2)">WILDCARD</text>` +
+        `<text class="qn" x="${x0 + 7}" y="${y0 + 42}">${tspans(wrap(DATA.wildcard.name, 13), x0 + 7, 18)}</text>` +
+        `<text class="qd" x="${x0 + 7}" y="${y0 + 84}">${tspans(wrap(DATA.wildcard.text, 16), x0 + 7, 15)}</text>`;
+      const px = x0 + h + 12, py = y0 + h + 110;
+      s += `<g style="color:var(--accent)">${svgIcon("pin", px - 6, py - 18, 18)}</g>` +
+        `<text class="here" x="${px + 14}" y="${py - 6}">WE ARE HERE</text><text class="here-s" x="${px + 14}" y="${py + 10}">(2026 evidence)</text>`;
+      const ay = y0 + S + 20;
       s += `<text class="ax" x="${x0}" y="${ay}">← erodes</text><text class="axb" x="${x0 + h}" y="${ay}" text-anchor="middle">Trust in the feed</text><text class="ax" x="${x0 + S}" y="${ay}" text-anchor="end">holds →</text>`;
-      s += `<g transform="translate(${x0 - 9},${y0 + h}) rotate(-90)"><text class="ax" x="${-h}" y="0">← fails</text><text class="axb" x="0" y="0" text-anchor="middle">Youth renewal</text><text class="ax" x="${h}" y="0" text-anchor="end">returns →</text></g>`;
+      s += `<g transform="translate(${x0 - 11},${y0 + h}) rotate(-90)"><text class="ax" x="${-h}" y="0">← fails</text><text class="axb" x="0" y="0" text-anchor="middle">Youth renewal</text><text class="ax" x="${h}" y="0" text-anchor="end">returns →</text></g>`;
       s += `<line x1="${x0}" x2="${x0 + S}" y1="${y0 + h}" y2="${y0 + h}" stroke="var(--accent)" stroke-width="1.2"/><line x1="${x0 + h}" x2="${x0 + h}" y1="${y0}" y2="${y0 + S}" stroke="var(--accent)" stroke-width="1.2"/>`;
       return s + `</svg>`;
     }
@@ -2564,10 +2594,13 @@
       $("#hdr-right").innerHTML =
         `<div class="verdict-badge proj"><div class="vb-top"><span class="k" style="margin:0;color:var(--mid)">Evidence-best scenario</span><span class="ptag">PROJECTION</span></div>` +
         `<p class="vb-name">${icon("hourglass", 14, 2)} ${esc(sc.name)}</p>` +
-        `<p class="vb-row">${gauge(sc.gauge, SC.mid)}<span>Plausibility <b>${esc(sc.plausibility.toUpperCase())}</b> · see ⑤</span></p></div>`;
+        `<p class="vb-row">${gauge(sc.gauge, SC.mid)}<span>Plausibility <b>${esc(sc.plausibility.toUpperCase())}</b> · see ⑤</span></p>` +
+        `<p class="vb-ans"><b>${esc(DATA.meta.answer)}</b> <span class="itag">INTERPRETATION</span></p></div>`;
+      $("#fpath").innerHTML = DATA.meta.futuresPath.map((f, i) =>
+        `${i ? '<li class="fp-arrow" aria-hidden="true">→</li>' : ""}<li class="fp-step"><b>${esc(f.w)}</b><span>${esc(f.s)}</span></li>`).join("");
       $("#context").innerHTML = `<span><b style="color:var(--accent)">Context:</b> ${esc(DATA.meta.context.text)}${cite(DATA.meta.context.cite)}.</span>` +
         `<span class="legend"><span><span class="sw ev"></span>Evidence</span><span><span class="sw pj"></span><i>Projection (2031)</i> <span class="ptag">PROJECTION</span></span>` +
-        `${Object.keys(TAGS).map(t => `<span>${tag(t)} ${TAGS[t]}</span>`).join("")}<span><span class="itag">INTERPRETATION</span> Author's reading</span></span>`;
+        `${Object.keys(TAGS).map(t => `<span>${tag(t)} ${TAGS[t]}</span>`).join("")}<span><span class="itag">INTERPRETATION</span> Author's reading</span><span><b>FoA</b> = Meta's Family of Apps</span></span>`;
     }
 
     function renderBaseline() {
@@ -2578,28 +2611,25 @@
           (b.delta ? `<p class="d${neg ? " neg" : ""}">${esc(b.delta)}</p>` : "") + `<p class="c">(${esc(b.cite)})</p></div>`;
       }).join("");
       $("#baseline").innerHTML = `<div class="kpis">${tiles}</div>` +
-        `<p class="caveat">${icon("info", 14)}<span><b>Read with care:</b> ${DATA.baselineCaveats.map(withCites).join(" ")}</span></p>`;
+        `<p class="caveat">${icon("info", 14)}<span><b>Caveat:</b> ${DATA.baselineCaveats.map(withCites).join(" ")}</span></p>`;
     }
 
     function renderLenses() {
       const d = DATA.demographics, tf = d.teenFunnel, ai = DATA.aiContent, ad = DATA.advertising, lg = ai.trust.labelGap, det = ai.trust.detection;
       const A = `<article class="lens" aria-labelledby="lA"><h3 class="lens-h" id="lA">${icon("person", 14)} A · Demographics<span class="tags">${tag("S")}</span></h3>
-    <figure><figcaption class="ct">US teen funnel: use → daily → almost constantly</figcaption>
-      ${funnel({
-        id: "c1", title: "US teen Facebook engagement funnel", desc: `${tf.use}% of US teens use Facebook, ${tf.daily}% daily and ${tf.almostConstantly}% almost constantly.`,
-        rows: [{ label: "Use Facebook", value: tf.use, tip: `${tf.use}% of US teens (${tf.ages}) use Facebook · n = ${fmt(tf.n)} · ${tf.cite}` },
-        { label: "Visit daily", value: tf.daily, tip: `${tf.daily}% visit daily · n = ${fmt(tf.n)} · ${tf.cite}` },
-        { label: "Almost constantly", value: tf.almostConstantly, tip: `${tf.almostConstantly}% use it ‘almost constantly’ · ${tf.note} · ${tf.cite}` }]
+    <figure><figcaption class="ct">US teens vs adults: share using Facebook</figcaption>
+      ${barChart({
+        id: "c1", labelW: 196, title: "Share of US teens and adults using Facebook",
+        desc: `${tf.use}% of US teens use Facebook, ${tf.daily}% daily and ${tf.almostConstantly}% almost constantly, against ${d.generationalGap[1].pct}% of all US adults and ${d.generationalGap[2].pct}% of adults aged 30–49.`,
+        rows: [{ label: "Teens: use", value: tf.use, tip: `${tf.use}% of US teens (${tf.ages}) use Facebook · n = ${fmt(tf.n)} · ${tf.cite}` },
+        { label: "Teens: daily", value: tf.daily, tip: `${tf.daily}% visit daily · n = ${fmt(tf.n)} · ${tf.cite}` },
+        { label: "Teens: almost constantly", value: tf.almostConstantly, tip: `${tf.almostConstantly}% use it ‘almost constantly’ · ${tf.note} · ${tf.cite}` },
+        { label: "All US adults", value: d.generationalGap[1].pct, cls: "b2", tip: `${d.generationalGap[1].pct}% of US adults use Facebook · n = ${fmt(d.adultSurvey.n)}, ${d.adultSurvey.fieldwork} · ${d.generationalGap[1].cite}` },
+        { label: "Adults 30–49 (peak)", value: d.generationalGap[2].pct, cls: "b2", tip: `${d.generationalGap[2].pct}% of US adults aged 30–49 (peak) · ${d.generationalGap[2].cite}` }]
       })}
-      <p class="cnote">Aged ${tf.ages}, n = ${fmt(tf.n)}. ${esc(tf.note)}.${cite(tf.cite)}</p></figure>
-    <figure><figcaption class="ct">Generational gap: share using Facebook (US)</figcaption>
-      ${columnChart({
-        id: "c2", title: "Share of US groups using Facebook", desc: "31% of US teens, 71% of all US adults and 80% of US adults aged 30–49 use Facebook.",
-        rows: d.generationalGap.map((g, i) => ({ label: g.group, short: g.short, value: g.pct, tip: `${g.pct}% — ${g.group} · ${g.cite}${i ? ` · n = ${fmt(d.adultSurvey.n)}, ${d.adultSurvey.fieldwork}` : ` · n = ${fmt(tf.n)}`}` }))
-      })}
-      <p class="cnote">Separate Pew surveys (n = ${fmt(tf.n)}; n = ${fmt(d.adultSurvey.n)}).${cite("Pew Research Center, 2025; Gottfried & Park, 2025")}</p></figure>
+      <p class="cnote">Teens 13–17 (n = ${fmt(tf.n)}); adults n = ${fmt(d.adultSurvey.n)}.${cite("Pew Research Center, 2025; Gottfried & Park, 2025")}</p></figure>
     <p class="insight">“${esc(d.insight)}” <span class="itag">INTERPRETATION</span></p>
-    <p class="fact">${esc(d.newsByAge.text)}${cite(d.newsByAge.cite)}. ${esc(d.metaAdmits.text)}${cite(d.metaAdmits.cite)}.</p>
+    <p class="fact">${esc(d.newsByAge.text)}${cite(d.newsByAge.cite)}.</p>
   </article>`;
 
       const B = `<article class="lens" aria-labelledby="lB"><h3 class="lens-h" id="lB">${icon("spark", 14)} B · AI-generated content<span class="tags">${tag("T")}${tag("S")}</span></h3>
@@ -2610,12 +2640,7 @@
         { label: "Have seen a label", value: lg.seenLabel, cls: "b1", tip: `${lg.seenLabel}% have seen an AI label · ${lg.note} · ${lg.cite}` }],
         callout: { row: 1, from: lg.seenLabel, to: lg.supportLabels, label: "label gap" }
       })}
-      <p class="cnote">${esc(lg.note)}.${cite(lg.cite)}</p></figure>
-    <div class="waffle-row">
-      ${waffle100({ id: "c3w", value: det.confident, title: "UK adults confident spotting AI content (44%)", desc: `${det.confident}% of UK adults feel confident spotting AI content, but confidence does not necessarily translate into ability.`, tip: `${det.confident}% of ${det.geo} feel confident spotting AI content. ${det.note}. (${det.cite})` })}
-      <div class="w-big">${det.confident}<small>%</small></div>
-      <p class="w-txt">of ${esc(det.geo)} feel confident spotting AI content — yet confidence ≠ ability.${cite(det.cite)}</p>
-    </div>
+      <p class="cnote">${esc(lg.note)}${cite(lg.cite)}; ${det.confident}% feel able to spot AI, but confidence ≠ ability${cite(det.cite)}.</p></figure>
     <div class="seesaw" role="group" aria-label="Engagement versus trust tension">
       <div class="up"><h4>${icon("up", 12, 2.2)} Engagement ↑</h4><ul>${ai.engagement.map(e => `<li>${esc(e)}</li>`).join("")}</ul><span class="c">(${esc(ai.engagementCite)})</span></div>
       <div class="fulcrum">${icon("fulcrum", 15, 1.8)}</div>
@@ -2627,15 +2652,8 @@
       const mk = o => `<div class="mk" tabindex="0" data-tip="${esc(`${o.value} — ${o.label} · ${o.cite}`)}"><div class="v">${kpiValue(o.value)}</div><p class="l">${esc(o.label)}</p></div>`;
       const C = `<article class="lens" aria-labelledby="lC"><h3 class="lens-h" id="lC">${icon("coin", 14)} C · Advertising model<span class="tags">${tag("E")}${tag("P")}</span></h3>
     <div><div class="mini-kpis">${mk(ad.capexQ3_2026)}${mk(ad.genAIAdvertisers)}${mk(ad.conversionsLift)}</div><p class="cnote">${cite("Meta Platforms, 2026b").trim()}</p></div>
-    <figure><figcaption class="ct">After the GDPR: EU web-tech vendor market</figcaption>
-      ${divergingBars({
-        id: "c4", title: "GDPR effects on web technology vendors", desc: `After the GDPR, websites' use of web technology vendors fell ${Math.abs(ad.gdpr.vendorUse)}% for EU residents and vendor concentration rose ${ad.gdpr.concentration}%.`,
-        rows: [{ label: "Vendor use, EU residents", value: ad.gdpr.vendorUse, tip: `Web technology vendor use −${Math.abs(ad.gdpr.vendorUse)}% for EU residents after GDPR · ${ad.gdpr.cite}` },
-        { label: "Vendor concentration", value: ad.gdpr.concentration, tip: `Vendor concentration +${ad.gdpr.concentration}% · ${ad.gdpr.cite}` }]
-      })}
-      <p class="cnote">Change after the GDPR.${cite(ad.gdpr.cite)}</p></figure>
+    <p class="fact">${esc(ad.gdpr.text)}.${cite(ad.gdpr.cite)}</p>
     <ul class="hw" aria-label="Headwinds">${ad.headwinds.map(h => `<li>${icon(h.icon, 12)}<span>${esc(h.text)}${cite(h.cite)}</span></li>`).join("")}</ul>
-    <p class="insight">“${esc(ad.insight)}” <span class="itag">INTERPRETATION</span></p>
   </article>`;
       $("#lenses").innerHTML = A + B + C;
     }
@@ -2647,42 +2665,42 @@
     }
 
     function renderTrends() {
-      const drv = (sym, label, text, t) => `<span class="drv"><b aria-hidden="true">${sym}</b><span class="sr-only">${label}:</span>${esc(text)} ${tag(t)}</span>`;
       $("#trends").innerHTML = DATA.trends.map(t => `<div class="trend">
       <div class="trend-top"><span class="trend-name">${esc(t.trend)}</span>${t.tags.map(tag).join("")}</div>
       <div class="trend-grid">
         <div class="ev"><span class="sr-only">Evidence now: </span>${esc(t.evidence)}${cite(t.cite)}</div>
-        <div class="pj proj"><span class="ptag">PROJECTION</span>${esc(t.projection)}<span class="imp"><b>Impact:</b> ${esc(t.impact)}</span></div>
+        <div class="pj proj"><span class="ptag">PROJECTION</span> ${esc(t.projection)}</div>
       </div>
-      <div class="drivers">${drv("▲", "Accelerate", t.accelerate, t.accTag)}${drv("▼", "Slow", t.slow, t.slowTag)}${drv("↻", "Redirect", t.redirect, t.redTag)}</div>
-    </div>`).join("") +
-        `<p class="cnote" style="margin-top:var(--sp-1)">▲ accelerate · ▼ slow · ↻ redirect. Capex/litigation (Meta Platforms, 2026b); OSMR (Online Safety and Media Regulation Act 2022).</p>`;
+      <p class="drivers"><b>Drivers:</b> <span class="dup" aria-hidden="true">▲</span><span class="sr-only">Accelerate:</span> ${esc(t.up)} <span class="ddn" aria-hidden="true">▼</span><span class="sr-only">Slow:</span> ${esc(t.down)}</p>
+    </div>`).join("");
     }
 
     function renderScenarios() {
       const cards = DATA.scenarios.map(s => `<article class="scn ${s.cls} proj" aria-labelledby="sc-${s.id}">
-      <div class="scn-h"><span class="scn-ico">${icon(s.icon, 14, 2)}</span><span class="kind">${esc(s.kind)}:</span><h3 id="sc-${s.id}">${esc(s.name)}</h3>${s.verdict ? `<span class="ribbon-in">VERDICT</span>` : ""}
-        <div class="plaus">${gauge(s.gauge, SC[s.cls])}<span><b>${esc(s.plausibility)}</b></span></div></div>
+      <div class="scn-h"><span class="scn-ico">${icon(s.icon, 16, 2)}</span><span class="kind">${esc(s.kind)}</span>${s.verdict ? `<span class="ribbon-in">VERDICT</span>` : ""}
+        <div class="plaus">${gauge(s.gauge, SC[s.cls])}<span><b>${esc(s.plausibility)}</b></span></div><h3 id="sc-${s.id}">${esc(s.name)}</h3></div>
+      <div class="scn-vision"><span class="k">Facebook in 2031</span><p>${esc(s.vision)}</p></div>
       <div class="scn-body">
         <ul class="scn-ev" aria-label="Supporting evidence">${s.evidence.map(e => `<li>${withCites(e)}</li>`).join("")}</ul>
-        <div class="scn-ts"><p><b>Triggers:</b> ${s.triggers.map(esc).join(" · ")}</p><p><b>Signals:</b> ${s.signals.map(esc).join(" · ")}</p></div>
+        <div class="scn-ts"><p><b>Triggers:</b> ${s.triggers.map(esc).join(" · ")}</p></div>
       </div></article>`).join("");
+      const glance = DATA.glance ? `<ul class="glance proj" aria-label="Facebook in 2031 at a glance"><li class="g-h"><span class="k">2031 at a glance</span><span class="ptag">PROJECTION</span></li>${DATA.glance.map(g => `<li>${icon(g.icon, 16)}<span><span class="gk">${esc(g.k)}</span> <b>${esc(g.v)}</b></span></li>`).join("")}</ul>` : "";
       const spIcon = { opt: "check", mid: "hourglass", pes: "warn" };
       $("#scenarios").innerHTML =
         `<div class="mx-col"><figure class="proj" style="padding:4px 2px 2px;background:var(--white)">${matrix2x2()}</figure>
        <p class="mx-cap">${esc(DATA.methodNotes[1])} ${withCites(DATA.methodNotes[0])}</p>
-       <div class="verdict proj"><div class="vh"><b>VERDICT</b><span class="ptag">PROJECTION</span></div><p>${esc(DATA.scenarioVerdict)}</p></div></div>
-     <div class="scn-cards">${cards}</div>
-     <div class="signposts proj"><div class="sp-head"><b>Signposts to watch, 2026 → 2031</b><span class="ptag">PROJECTION</span><span>Monitorable indicators (not dates).</span>
-       <span class="lg"><span style="color:var(--opt)">${icon("check", 10, 2)}</span> Opt <span style="color:var(--mid)">${icon("hourglass", 10, 2)}</span> Mid <span style="color:var(--pes)">${icon("warn", 10, 2)}</span> Pes</span></div>
-       <div class="sp-track"><span class="sp-end">2026</span><ol class="sp-grid">${DATA.signposts.map(p => `<li class="sp ${p.s}">${icon(spIcon[p.s], 10, 2.2)}<span><span class="sr-only">${{ opt: "Optimistic", mid: "Middle-ground", pes: "Pessimistic" }[p.s]} signal: </span>${esc(p.text)}</span></li>`).join("")}</ol><span class="sp-end">2031</span></div></div>`;
+       </div>
+     <div class="scn-cards">${glance}${cards}</div>
+     <div class="scn-foot"><div class="verdict proj"><div class="vh"><b>VERDICT</b><span><span class="itag">INTERPRETATION</span> <span class="ptag">PROJECTION</span></span></div><p class="v-ans"><b>${esc(DATA.meta.answer)}</b></p><p>${esc(DATA.scenarioVerdict)}</p></div>
+     <div class="signposts proj"><div class="sp-head"><b>Signposts to watch, 2026 → 2031</b><span class="ptag">PROJECTION</span></div>
+       <div class="sp-track"><span class="sp-end">2026</span><ol class="sp-grid">${DATA.signposts.map(p => `<li class="sp ${p.s}">${icon(spIcon[p.s], 12, 2.2)}<span><span class="sr-only">${{ opt: "Optimistic", mid: "Middle-ground", pes: "Pessimistic" }[p.s]} signal: </span>${esc(p.text)}</span></li>`).join("")}</ol><span class="sp-end">2031</span></div></div></div>`;
     }
 
     function renderStakeholders() {
       const S = DATA.stakeholders, arrow = { up: "▲", flat: "▬", down: "▼", split: "▲/▼" };
-      $("#stakeholders").innerHTML = `<p class="lensline">${withCites(DATA.stakeholderLens)}</p>
-    <table class="stake"><caption class="sr-only">Stakeholder win/lose 5-row matrix</caption>
-      <thead><tr><th scope="col">Stakeholder</th><th scope="col">How affected</th><th scope="col"><span class="opp">✚</span> Opportunity</th><th scope="col"><span class="risk">✖</span> Risk</th><th scope="col">Net position <small>(author's assessment)</small></th></tr></thead>
+      $("#lensline").innerHTML = withCites(DATA.stakeholderLens);
+      $("#stakeholders").innerHTML = `<div class="stake-wrap"><table class="stake"><caption class="sr-only">Stakeholder win/lose 5-row matrix</caption>
+      <thead><tr><th scope="col">Stakeholder</th><th scope="col">How affected</th><th scope="col"><span class="opp">✚</span> Opportunity</th><th scope="col"><span class="risk">✖</span> Risk</th><th scope="col">Net <small>(author's view)</small></th></tr></thead>
       <tbody>${S.map(s => `<tr>
         <th scope="row">${icon(s.icon, 12)}${esc(s.who)}</th>
         <td>${esc(s.affected)}${cite(s.affectedCite)}</td>
@@ -2690,15 +2708,15 @@
         <td>${withCites(s.risk)}</td>
         <td><span class="net ${s.dir}"><span aria-hidden="true">${arrow[s.dir]}</span> ${esc(s.net)}</span></td>
       </tr>`).join("")}</tbody></table>
-    <div class="tension"><span class="qm" aria-hidden="true">“</span><div><span class="k">Central strategic tension</span><p>${esc(DATA.centralTension)}</p></div></div>`;
+    <div class="tension"><span class="qm" aria-hidden="true">“</span><div><span class="k">Central strategic tension</span><p>${esc(DATA.centralTension)}</p></div></div></div>`;
     }
 
     function renderImplications() {
       $("#implications").innerHTML = DATA.implications.map((m, i) =>
-        `<article class="impl"><span class="n" aria-hidden="true">${i + 1}.</span><h3>${esc(m.title)}</h3><p>${withCites(m.body)}</p><p class="rests">Rests on: ${esc(m.rests)}</p></article>`).join("");
+        `<article class="impl"><span class="n" aria-hidden="true">${i + 1}.</span><h3>${esc(m.title)}</h3><p>${withCites(m.body)}</p></article>`).join("");
     }
     function renderGaps() {
-      $("#gaps").innerHTML = DATA.gaps.map(g => `<li><span class="q" aria-hidden="true">?</span><span><b>${esc(g.gap)}</b><span class="src">Close via: ${esc(g.source)}</span></span></li>`).join("");
+      $("#gaps").innerHTML = DATA.gaps.map(g => `<li><span class="q" aria-hidden="true">?</span><span><b>${esc(g.gap)}</b><span class="src"><span aria-hidden="true">→ </span><span class="sr-only">Close via: </span>${esc(g.source)}</span></span></li>`).join("");
     }
     function renderRefs() {
       $("#reflist").innerHTML = DATA.references.map(r => `<li>${r.tier1 ? '<span class="t1" aria-label="Tier 1">◆ </span>' : ""}${r.apa}</li>`).join("");
